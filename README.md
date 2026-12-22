@@ -53,7 +53,6 @@ We ran 7 controllers on 12 scenarios with 3 random seeds each. The models were t
 - The trained models hardly change waiting times compared with simple rules. They do stop false incident alarms, but they spot real incidents more slowly and missed 2 out of 6.
 - The slowest car trips are still a little longer than with actuated signals.
 
-Three seeds per scenario is not many, so don't read much into a single scenario. Results also depend on assumptions such as the traffic volumes and how drivers behave when a junction jams.
 
 Every run is in `results/results.csv`, the statistical tests are in `results/significance.csv` and more charts are in `results/persona_charts.png`. Side experiments are in `results/benchmark/`.
 
