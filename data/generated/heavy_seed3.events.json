@@ -1,8 +1,0 @@
-{
- "scenario": "heavy",
- "seed": 3,
- "start": "2026-09-15 08:00",
- "duration": 3600,
- "events": {},
- "vehicles": 4405
-}

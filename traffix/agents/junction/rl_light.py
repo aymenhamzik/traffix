@@ -51,7 +51,7 @@ class RLTrafficLightAgent(TrafficLightAgent):
 
     def __init__(self, ctx, tls, master):
         super().__init__(ctx, tls, master)
-        self.q = self._load(self.model_file)
+        self.q = self.model
         self.prev = None                 # (obs, action, n_phases) waiting for its reward
         self.reward = 0.0
         self.ped_w = self.p["ped_weight"]

@@ -18,7 +18,7 @@ class EmergencyPriorityAgent(Agent):
 
     def eta(self, v):
         if self.model is not None:
-            return float(self.model.predict([[v.distance, v.speed, v.lane_halting]])[0])
+            return max(0.0, float(self.model.predict([[v.distance, v.speed, v.lane_halting]])[0]))
         return v.distance / max(v.speed, 1.0)
 
     def step(self, now):

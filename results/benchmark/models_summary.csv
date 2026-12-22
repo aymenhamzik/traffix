@@ -1,11 +1,11 @@
 task,metric,best,best_score,used_by_agent,used_rank,of,used_score,rule_score
-incident,F1,xgboost,0.6492,lightgbm,2,6,0.6481,0.1259
-sensor_health,F1,xgboost,0.9916,hist_gb,2,6,0.9916,0.9742
-pedestrian,F1,linear,0.2235,hist_gb,2,6,0.189,0.0
-ambulance_eta,MAE,random_forest,13.4487,xgboost,2,6,14.8477,38.2118
-bus_eta,MAE,random_forest,21.9781,hist_gb,3,6,25.7872,56.1021
-bus_lateness,MAE,random_forest,46.7678,hist_gb,6,6,51.9029,92.8354
-edge_travel_time,MAE,lightgbm,11.5218,hist_gb,4,6,11.7096,33.8817
-arrivals,MAE,lightgbm,1.4952,hist_gb,2,6,1.4953,1.8594
-rain_speed,MAE,linear,0.121,hist_gb,3,6,0.121,0.3564
-demand_forecast,MAE 2026,lightgbm,0.0227,hist_gb,2,6,0.0228,0.0442
+incident,F1,mlp,0.6254,xgboost,2,7,0.6227,0.2982
+sensor_health,F1,decision_tree,0.9913,decision_tree,1,7,0.9913,0.9735
+pedestrian,F1,linear,0.1727,xgboost,6,7,0.0988,0.0
+ambulance_eta,MAE,mlp,16.2384,xgboost,2,7,17.6516,21.9657
+bus_eta,MAE,mlp,30.0813,xgboost,4,7,31.0114,49.2925
+bus_lateness,MAE,random_forest,39.3708,xgboost,3,7,41.8578,88.1559
+edge_travel_time,MAE,mlp,17.3237,xgboost,6,7,21.3677,33.1273
+arrivals,MAE,mlp,1.5465,xgboost,4,7,1.6216,1.8669
+rain_speed,MAE,linear,0.1175,linear,1,7,0.1175,0.3456
+demand_forecast,MAE 2026,lightgbm,0.0227,xgboost,3,7,0.0228,0.0442

@@ -48,6 +48,7 @@ REASON_CODES = {
     # Safety rules
     "CLEARANCE_EXTENDED": "A pedestrian was still on the crossing, so the conflicting green was held.",
     "CLEARANCE_CAP_REACHED": "The clearance hold reached its maximum; a pedestrian may still be crossing.",
+    "JUNCTION_HOLD_CAP_REACHED": "The all-red hold reached its maximum; vehicles were still inside the junction.",
     # Data health and incidents
     "DATA_STALE": "Sensor agent: this lane's detector stopped updating; its data is marked stale.",
     "DATA_FRESH": "Sensor agent: this lane's detector is updating again.",

@@ -1,340 +1,340 @@
 persona,measure,scenario,controller,mean,std
-Ferjani (pedestrian),pedestrian wait (s),offpeak,fixed,32.0,1.32
-Ferjani (pedestrian),pedestrian wait (s),offpeak,actuated,17.81,0.45
-Ferjani (pedestrian),pedestrian wait (s),offpeak,junction_only,13.51,0.54
-Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix_rules,14.01,0.03
-Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix,14.44,0.22
-Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix_predictive,16.42,0.57
-Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix_rl,14.39,0.32
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,fixed,32.99,2.1
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,actuated,26.83,2.36
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,junction_only,14.97,0.8
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix_rules,14.85,0.22
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix,15.08,0.35
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix_predictive,18.31,0.35
-Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix_rl,15.29,0.26
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,fixed,31.71,1.5
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,actuated,24.62,3.64
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,junction_only,14.54,0.74
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix_rules,14.86,0.6
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix,15.78,2.17
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix_predictive,17.64,0.3
-Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix_rl,15.19,0.44
-Ferjani (pedestrian),pedestrian wait (s),heavy,fixed,32.98,1.06
-Ferjani (pedestrian),pedestrian wait (s),heavy,actuated,30.0,4.02
-Ferjani (pedestrian),pedestrian wait (s),heavy,junction_only,17.34,1.11
-Ferjani (pedestrian),pedestrian wait (s),heavy,traffix_rules,18.53,0.96
-Ferjani (pedestrian),pedestrian wait (s),heavy,traffix,18.08,2.67
-Ferjani (pedestrian),pedestrian wait (s),heavy,traffix_predictive,19.72,1.44
-Ferjani (pedestrian),pedestrian wait (s),heavy,traffix_rl,18.07,0.9
-Ferjani (pedestrian),pedestrian wait (s),rain,fixed,32.97,1.29
-Ferjani (pedestrian),pedestrian wait (s),rain,actuated,31.99,2.58
-Ferjani (pedestrian),pedestrian wait (s),rain,junction_only,16.89,0.59
-Ferjani (pedestrian),pedestrian wait (s),rain,traffix_rules,22.88,0.76
-Ferjani (pedestrian),pedestrian wait (s),rain,traffix,21.86,3.21
-Ferjani (pedestrian),pedestrian wait (s),rain,traffix_predictive,27.1,1.44
-Ferjani (pedestrian),pedestrian wait (s),rain,traffix_rl,21.13,1.92
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,fixed,30.22,1.02
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,actuated,24.06,1.9
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,junction_only,14.54,0.57
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix_rules,14.93,0.2
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix,15.23,0.26
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix_predictive,17.65,0.53
-Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix_rl,15.03,0.53
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,fixed,32.08,1.12
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,actuated,25.23,0.44
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,junction_only,15.27,0.25
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix_rules,16.27,0.32
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix,15.66,0.07
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix_predictive,18.28,0.29
-Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix_rl,17.62,2.32
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,fixed,33.23,0.75
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,actuated,27.66,0.48
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,junction_only,15.95,0.79
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix_rules,16.83,0.66
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix,16.41,0.43
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix_predictive,17.71,0.28
-Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix_rl,16.3,0.27
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,fixed,30.84,1.05
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,actuated,16.51,0.49
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,junction_only,12.63,0.72
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix_rules,14.11,0.2
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix,14.52,0.91
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix_predictive,14.96,0.54
-Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix_rl,14.67,0.58
-Ferjani (pedestrian),pedestrian wait (s),emergency,fixed,30.75,0.43
-Ferjani (pedestrian),pedestrian wait (s),emergency,actuated,17.63,0.4
-Ferjani (pedestrian),pedestrian wait (s),emergency,junction_only,13.27,0.28
-Ferjani (pedestrian),pedestrian wait (s),emergency,traffix_rules,14.63,0.76
-Ferjani (pedestrian),pedestrian wait (s),emergency,traffix,14.74,0.4
-Ferjani (pedestrian),pedestrian wait (s),emergency,traffix_predictive,16.14,0.6
-Ferjani (pedestrian),pedestrian wait (s),emergency,traffix_rl,15.14,0.59
-Ferjani (pedestrian),pedestrian wait (s),incident,fixed,31.26,1.04
-Ferjani (pedestrian),pedestrian wait (s),incident,actuated,23.77,0.91
-Ferjani (pedestrian),pedestrian wait (s),incident,junction_only,15.76,0.69
-Ferjani (pedestrian),pedestrian wait (s),incident,traffix_rules,15.96,0.41
-Ferjani (pedestrian),pedestrian wait (s),incident,traffix,17.24,2.41
-Ferjani (pedestrian),pedestrian wait (s),incident,traffix_predictive,19.67,1.2
-Ferjani (pedestrian),pedestrian wait (s),incident,traffix_rl,15.87,0.61
-Ferjani (pedestrian),pedestrian wait (s),combined,fixed,32.13,1.29
-Ferjani (pedestrian),pedestrian wait (s),combined,actuated,26.22,1.08
-Ferjani (pedestrian),pedestrian wait (s),combined,junction_only,15.67,0.56
-Ferjani (pedestrian),pedestrian wait (s),combined,traffix_rules,19.0,0.62
-Ferjani (pedestrian),pedestrian wait (s),combined,traffix,20.6,2.16
-Ferjani (pedestrian),pedestrian wait (s),combined,traffix_predictive,21.86,0.59
-Ferjani (pedestrian),pedestrian wait (s),combined,traffix_rl,21.33,1.04
-Ferjani (pedestrian),clearance truncations,offpeak,fixed,1025.0,25.12
-Ferjani (pedestrian),clearance truncations,offpeak,actuated,1245.67,46.93
+Ferjani (pedestrian),pedestrian wait (s),offpeak,fixed,31.33,0.92
+Ferjani (pedestrian),pedestrian wait (s),offpeak,actuated,17.26,0.37
+Ferjani (pedestrian),pedestrian wait (s),offpeak,junction_only,13.41,0.36
+Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix_rules,13.85,0.33
+Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix,13.94,0.04
+Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix_predictive,16.69,0.31
+Ferjani (pedestrian),pedestrian wait (s),offpeak,traffix_rl,14.66,0.83
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,fixed,31.52,0.36
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,actuated,23.34,0.59
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,junction_only,14.79,0.36
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix_rules,14.92,0.49
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix,14.38,0.33
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix_predictive,18.59,0.34
+Ferjani (pedestrian),pedestrian wait (s),morning_peak,traffix_rl,15.29,0.21
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,fixed,31.86,1.52
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,actuated,22.13,1.16
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,junction_only,14.4,0.64
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix_rules,14.42,0.57
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix,14.75,0.89
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix_predictive,18.49,0.06
+Ferjani (pedestrian),pedestrian wait (s),evening_peak,traffix_rl,15.14,0.26
+Ferjani (pedestrian),pedestrian wait (s),heavy,fixed,32.09,0.42
+Ferjani (pedestrian),pedestrian wait (s),heavy,actuated,28.41,0.91
+Ferjani (pedestrian),pedestrian wait (s),heavy,junction_only,15.86,1.07
+Ferjani (pedestrian),pedestrian wait (s),heavy,traffix_rules,16.46,0.78
+Ferjani (pedestrian),pedestrian wait (s),heavy,traffix,16.56,0.67
+Ferjani (pedestrian),pedestrian wait (s),heavy,traffix_predictive,19.44,0.91
+Ferjani (pedestrian),pedestrian wait (s),heavy,traffix_rl,17.51,0.79
+Ferjani (pedestrian),pedestrian wait (s),incident,fixed,31.29,1.07
+Ferjani (pedestrian),pedestrian wait (s),incident,actuated,22.18,1.52
+Ferjani (pedestrian),pedestrian wait (s),incident,junction_only,15.58,0.44
+Ferjani (pedestrian),pedestrian wait (s),incident,traffix_rules,15.94,0.26
+Ferjani (pedestrian),pedestrian wait (s),incident,traffix,16.15,0.53
+Ferjani (pedestrian),pedestrian wait (s),incident,traffix_predictive,19.09,0.13
+Ferjani (pedestrian),pedestrian wait (s),incident,traffix_rl,16.38,0.15
+Ferjani (pedestrian),pedestrian wait (s),emergency,fixed,30.78,0.35
+Ferjani (pedestrian),pedestrian wait (s),emergency,actuated,16.38,0.52
+Ferjani (pedestrian),pedestrian wait (s),emergency,junction_only,13.58,0.52
+Ferjani (pedestrian),pedestrian wait (s),emergency,traffix_rules,14.47,0.39
+Ferjani (pedestrian),pedestrian wait (s),emergency,traffix,15.14,0.29
+Ferjani (pedestrian),pedestrian wait (s),emergency,traffix_predictive,17.51,0.8
+Ferjani (pedestrian),pedestrian wait (s),emergency,traffix_rl,15.54,0.42
+Ferjani (pedestrian),pedestrian wait (s),rain,fixed,31.49,1.04
+Ferjani (pedestrian),pedestrian wait (s),rain,actuated,28.72,1.0
+Ferjani (pedestrian),pedestrian wait (s),rain,junction_only,17.07,0.35
+Ferjani (pedestrian),pedestrian wait (s),rain,traffix_rules,23.6,1.22
+Ferjani (pedestrian),pedestrian wait (s),rain,traffix,21.29,0.37
+Ferjani (pedestrian),pedestrian wait (s),rain,traffix_predictive,23.25,0.58
+Ferjani (pedestrian),pedestrian wait (s),rain,traffix_rl,20.55,0.28
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,fixed,30.02,0.84
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,actuated,23.1,1.22
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,junction_only,14.67,0.15
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix_rules,14.62,0.15
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix,14.8,0.67
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix_predictive,18.69,0.62
+Ferjani (pedestrian),pedestrian wait (s),bus_disruption,traffix_rl,15.08,0.28
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,fixed,31.23,0.35
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,actuated,23.14,0.27
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,junction_only,15.12,0.24
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix_rules,15.4,0.05
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix,15.54,0.27
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix_predictive,18.68,0.2
+Ferjani (pedestrian),pedestrian wait (s),rush_transition,traffix_rl,16.15,0.28
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,fixed,32.25,0.12
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,actuated,25.78,0.85
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,junction_only,15.66,0.47
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix_rules,16.03,0.12
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix,15.75,0.35
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix_predictive,18.62,0.69
+Ferjani (pedestrian),pedestrian wait (s),ramadan_pre_iftar,traffix_rl,16.9,0.66
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,fixed,31.14,0.98
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,actuated,16.53,0.47
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,junction_only,12.81,0.5
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix_rules,14.19,0.62
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix,14.72,0.47
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix_predictive,15.33,0.04
+Ferjani (pedestrian),pedestrian wait (s),pre_eid_shopping,traffix_rl,15.14,0.15
+Ferjani (pedestrian),pedestrian wait (s),combined,fixed,30.77,0.49
+Ferjani (pedestrian),pedestrian wait (s),combined,actuated,25.1,1.72
+Ferjani (pedestrian),pedestrian wait (s),combined,junction_only,14.99,0.58
+Ferjani (pedestrian),pedestrian wait (s),combined,traffix_rules,19.33,0.85
+Ferjani (pedestrian),pedestrian wait (s),combined,traffix,19.44,0.28
+Ferjani (pedestrian),pedestrian wait (s),combined,traffix_predictive,23.41,1.16
+Ferjani (pedestrian),pedestrian wait (s),combined,traffix_rl,21.34,1.37
+Ferjani (pedestrian),clearance truncations,offpeak,fixed,1024.67,21.13
+Ferjani (pedestrian),clearance truncations,offpeak,actuated,1227.33,42.77
 Ferjani (pedestrian),clearance truncations,offpeak,junction_only,0.0,0.0
 Ferjani (pedestrian),clearance truncations,offpeak,traffix_rules,0.0,0.0
 Ferjani (pedestrian),clearance truncations,offpeak,traffix,0.0,0.0
 Ferjani (pedestrian),clearance truncations,offpeak,traffix_predictive,0.0,0.0
 Ferjani (pedestrian),clearance truncations,offpeak,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,morning_peak,fixed,1265.33,65.16
-Ferjani (pedestrian),clearance truncations,morning_peak,actuated,1360.0,82.66
+Ferjani (pedestrian),clearance truncations,morning_peak,fixed,1261.0,81.66
+Ferjani (pedestrian),clearance truncations,morning_peak,actuated,1374.67,92.31
 Ferjani (pedestrian),clearance truncations,morning_peak,junction_only,0.0,0.0
 Ferjani (pedestrian),clearance truncations,morning_peak,traffix_rules,0.0,0.0
 Ferjani (pedestrian),clearance truncations,morning_peak,traffix,0.0,0.0
 Ferjani (pedestrian),clearance truncations,morning_peak,traffix_predictive,0.0,0.0
 Ferjani (pedestrian),clearance truncations,morning_peak,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,evening_peak,fixed,1197.33,54.26
-Ferjani (pedestrian),clearance truncations,evening_peak,actuated,1314.0,48.66
+Ferjani (pedestrian),clearance truncations,evening_peak,fixed,1203.0,57.42
+Ferjani (pedestrian),clearance truncations,evening_peak,actuated,1331.33,56.58
 Ferjani (pedestrian),clearance truncations,evening_peak,junction_only,0.0,0.0
 Ferjani (pedestrian),clearance truncations,evening_peak,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,evening_peak,traffix,0.67,1.15
+Ferjani (pedestrian),clearance truncations,evening_peak,traffix,0.0,0.0
 Ferjani (pedestrian),clearance truncations,evening_peak,traffix_predictive,0.0,0.0
 Ferjani (pedestrian),clearance truncations,evening_peak,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,heavy,fixed,1383.67,85.7
-Ferjani (pedestrian),clearance truncations,heavy,actuated,1386.0,125.69
-Ferjani (pedestrian),clearance truncations,heavy,junction_only,0.33,0.58
+Ferjani (pedestrian),clearance truncations,heavy,fixed,1389.67,83.27
+Ferjani (pedestrian),clearance truncations,heavy,actuated,1374.67,74.07
+Ferjani (pedestrian),clearance truncations,heavy,junction_only,0.0,0.0
 Ferjani (pedestrian),clearance truncations,heavy,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,heavy,traffix,0.33,0.58
-Ferjani (pedestrian),clearance truncations,heavy,traffix_predictive,1.33,1.15
+Ferjani (pedestrian),clearance truncations,heavy,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,heavy,traffix_predictive,0.0,0.0
 Ferjani (pedestrian),clearance truncations,heavy,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rain,fixed,1232.0,58.97
-Ferjani (pedestrian),clearance truncations,rain,actuated,1273.0,32.92
-Ferjani (pedestrian),clearance truncations,rain,junction_only,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rain,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rain,traffix,0.67,1.15
-Ferjani (pedestrian),clearance truncations,rain,traffix_predictive,4.67,3.79
-Ferjani (pedestrian),clearance truncations,rain,traffix_rl,1.0,1.73
-Ferjani (pedestrian),clearance truncations,bus_disruption,fixed,1191.67,5.51
-Ferjani (pedestrian),clearance truncations,bus_disruption,actuated,1277.33,50.86
-Ferjani (pedestrian),clearance truncations,bus_disruption,junction_only,0.0,0.0
-Ferjani (pedestrian),clearance truncations,bus_disruption,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,bus_disruption,traffix,0.0,0.0
-Ferjani (pedestrian),clearance truncations,bus_disruption,traffix_predictive,0.0,0.0
-Ferjani (pedestrian),clearance truncations,bus_disruption,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rush_transition,fixed,3365.33,11.59
-Ferjani (pedestrian),clearance truncations,rush_transition,actuated,3596.33,87.19
-Ferjani (pedestrian),clearance truncations,rush_transition,junction_only,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rush_transition,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rush_transition,traffix,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rush_transition,traffix_predictive,0.0,0.0
-Ferjani (pedestrian),clearance truncations,rush_transition,traffix_rl,3.33,5.77
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,fixed,1262.0,33.51
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,actuated,1325.0,44.71
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,junction_only,0.0,0.0
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix,0.0,0.0
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix_predictive,0.0,0.0
-Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,fixed,897.0,60.22
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,actuated,1150.0,55.75
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,junction_only,0.0,0.0
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix,0.0,0.0
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix_predictive,0.0,0.0
-Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,emergency,fixed,1005.33,57.93
-Ferjani (pedestrian),clearance truncations,emergency,actuated,1231.0,93.26
+Ferjani (pedestrian),clearance truncations,incident,fixed,1236.0,50.48
+Ferjani (pedestrian),clearance truncations,incident,actuated,1337.33,96.29
+Ferjani (pedestrian),clearance truncations,incident,junction_only,0.0,0.0
+Ferjani (pedestrian),clearance truncations,incident,traffix_rules,0.0,0.0
+Ferjani (pedestrian),clearance truncations,incident,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,incident,traffix_predictive,0.0,0.0
+Ferjani (pedestrian),clearance truncations,incident,traffix_rl,0.0,0.0
+Ferjani (pedestrian),clearance truncations,emergency,fixed,1003.67,64.94
+Ferjani (pedestrian),clearance truncations,emergency,actuated,1231.33,126.33
 Ferjani (pedestrian),clearance truncations,emergency,junction_only,0.0,0.0
 Ferjani (pedestrian),clearance truncations,emergency,traffix_rules,0.0,0.0
 Ferjani (pedestrian),clearance truncations,emergency,traffix,0.0,0.0
 Ferjani (pedestrian),clearance truncations,emergency,traffix_predictive,0.0,0.0
 Ferjani (pedestrian),clearance truncations,emergency,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,incident,fixed,1215.33,45.08
-Ferjani (pedestrian),clearance truncations,incident,actuated,1341.33,58.18
-Ferjani (pedestrian),clearance truncations,incident,junction_only,0.0,0.0
-Ferjani (pedestrian),clearance truncations,incident,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,incident,traffix,0.33,0.58
-Ferjani (pedestrian),clearance truncations,incident,traffix_predictive,2.0,3.46
-Ferjani (pedestrian),clearance truncations,incident,traffix_rl,0.0,0.0
-Ferjani (pedestrian),clearance truncations,combined,fixed,1125.0,64.21
-Ferjani (pedestrian),clearance truncations,combined,actuated,1229.67,77.18
+Ferjani (pedestrian),clearance truncations,rain,fixed,1225.67,49.24
+Ferjani (pedestrian),clearance truncations,rain,actuated,1239.33,52.78
+Ferjani (pedestrian),clearance truncations,rain,junction_only,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rain,traffix_rules,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rain,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rain,traffix_predictive,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rain,traffix_rl,0.0,0.0
+Ferjani (pedestrian),clearance truncations,bus_disruption,fixed,1187.67,5.13
+Ferjani (pedestrian),clearance truncations,bus_disruption,actuated,1301.33,65.9
+Ferjani (pedestrian),clearance truncations,bus_disruption,junction_only,0.0,0.0
+Ferjani (pedestrian),clearance truncations,bus_disruption,traffix_rules,0.0,0.0
+Ferjani (pedestrian),clearance truncations,bus_disruption,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,bus_disruption,traffix_predictive,0.0,0.0
+Ferjani (pedestrian),clearance truncations,bus_disruption,traffix_rl,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rush_transition,fixed,3385.67,22.48
+Ferjani (pedestrian),clearance truncations,rush_transition,actuated,3575.0,27.87
+Ferjani (pedestrian),clearance truncations,rush_transition,junction_only,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rush_transition,traffix_rules,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rush_transition,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rush_transition,traffix_predictive,0.0,0.0
+Ferjani (pedestrian),clearance truncations,rush_transition,traffix_rl,0.0,0.0
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,fixed,1252.0,22.0
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,actuated,1331.0,53.84
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,junction_only,0.0,0.0
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix_rules,0.0,0.0
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix_predictive,0.0,0.0
+Ferjani (pedestrian),clearance truncations,ramadan_pre_iftar,traffix_rl,0.0,0.0
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,fixed,899.67,48.81
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,actuated,1154.0,62.79
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,junction_only,0.0,0.0
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix_rules,0.0,0.0
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix,0.0,0.0
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix_predictive,0.0,0.0
+Ferjani (pedestrian),clearance truncations,pre_eid_shopping,traffix_rl,0.0,0.0
+Ferjani (pedestrian),clearance truncations,combined,fixed,1138.0,56.31
+Ferjani (pedestrian),clearance truncations,combined,actuated,1241.67,102.63
 Ferjani (pedestrian),clearance truncations,combined,junction_only,0.0,0.0
 Ferjani (pedestrian),clearance truncations,combined,traffix_rules,0.0,0.0
-Ferjani (pedestrian),clearance truncations,combined,traffix,0.33,0.58
+Ferjani (pedestrian),clearance truncations,combined,traffix,0.0,0.0
 Ferjani (pedestrian),clearance truncations,combined,traffix_predictive,0.0,0.0
 Ferjani (pedestrian),clearance truncations,combined,traffix_rl,0.0,0.0
-Faycel (car driver),car wait (s),offpeak,fixed,45.45,4.92
-Faycel (car driver),car wait (s),offpeak,actuated,29.9,3.43
-Faycel (car driver),car wait (s),offpeak,junction_only,28.66,2.12
-Faycel (car driver),car wait (s),offpeak,traffix_rules,26.57,1.64
-Faycel (car driver),car wait (s),offpeak,traffix,25.73,1.03
-Faycel (car driver),car wait (s),offpeak,traffix_predictive,32.36,2.54
-Faycel (car driver),car wait (s),offpeak,traffix_rl,28.08,1.92
-Faycel (car driver),car wait (s),morning_peak,fixed,114.81,32.79
-Faycel (car driver),car wait (s),morning_peak,actuated,100.59,23.65
-Faycel (car driver),car wait (s),morning_peak,junction_only,63.75,9.88
-Faycel (car driver),car wait (s),morning_peak,traffix_rules,59.92,7.16
-Faycel (car driver),car wait (s),morning_peak,traffix,54.06,9.13
-Faycel (car driver),car wait (s),morning_peak,traffix_predictive,68.89,9.86
-Faycel (car driver),car wait (s),morning_peak,traffix_rl,61.6,9.68
-Faycel (car driver),car wait (s),evening_peak,fixed,67.41,1.54
-Faycel (car driver),car wait (s),evening_peak,actuated,57.99,6.74
-Faycel (car driver),car wait (s),evening_peak,junction_only,51.63,6.83
-Faycel (car driver),car wait (s),evening_peak,traffix_rules,46.97,4.13
-Faycel (car driver),car wait (s),evening_peak,traffix,50.48,9.98
-Faycel (car driver),car wait (s),evening_peak,traffix_predictive,49.16,4.6
-Faycel (car driver),car wait (s),evening_peak,traffix_rl,52.42,0.91
-Faycel (car driver),car wait (s),heavy,fixed,218.93,48.83
-Faycel (car driver),car wait (s),heavy,actuated,203.52,62.52
-Faycel (car driver),car wait (s),heavy,junction_only,175.31,60.7
-Faycel (car driver),car wait (s),heavy,traffix_rules,158.73,19.57
-Faycel (car driver),car wait (s),heavy,traffix,156.13,22.88
-Faycel (car driver),car wait (s),heavy,traffix_predictive,211.29,27.1
-Faycel (car driver),car wait (s),heavy,traffix_rl,196.86,73.56
-Faycel (car driver),car wait (s),rain,fixed,299.59,51.6
-Faycel (car driver),car wait (s),rain,actuated,281.99,24.97
-Faycel (car driver),car wait (s),rain,junction_only,218.11,22.77
-Faycel (car driver),car wait (s),rain,traffix_rules,257.49,33.42
-Faycel (car driver),car wait (s),rain,traffix,225.96,25.0
-Faycel (car driver),car wait (s),rain,traffix_predictive,320.11,30.85
-Faycel (car driver),car wait (s),rain,traffix_rl,238.14,34.28
-Faycel (car driver),car wait (s),bus_disruption,fixed,84.66,11.27
-Faycel (car driver),car wait (s),bus_disruption,actuated,75.42,15.21
-Faycel (car driver),car wait (s),bus_disruption,junction_only,58.91,7.25
-Faycel (car driver),car wait (s),bus_disruption,traffix_rules,55.73,6.29
-Faycel (car driver),car wait (s),bus_disruption,traffix,53.34,3.65
-Faycel (car driver),car wait (s),bus_disruption,traffix_predictive,72.94,9.17
-Faycel (car driver),car wait (s),bus_disruption,traffix_rl,59.62,7.91
-Faycel (car driver),car wait (s),rush_transition,fixed,141.64,23.14
-Faycel (car driver),car wait (s),rush_transition,actuated,99.75,18.21
-Faycel (car driver),car wait (s),rush_transition,junction_only,79.79,7.29
-Faycel (car driver),car wait (s),rush_transition,traffix_rules,74.38,8.45
-Faycel (car driver),car wait (s),rush_transition,traffix,73.48,10.43
-Faycel (car driver),car wait (s),rush_transition,traffix_predictive,87.32,16.06
-Faycel (car driver),car wait (s),rush_transition,traffix_rl,99.25,33.39
-Faycel (car driver),car wait (s),ramadan_pre_iftar,fixed,155.46,30.04
-Faycel (car driver),car wait (s),ramadan_pre_iftar,actuated,137.17,28.78
-Faycel (car driver),car wait (s),ramadan_pre_iftar,junction_only,99.25,11.29
-Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix_rules,94.96,12.54
-Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix,93.13,10.65
-Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix_predictive,139.18,8.38
-Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix_rl,97.68,13.63
-Faycel (car driver),car wait (s),pre_eid_shopping,fixed,51.36,4.97
-Faycel (car driver),car wait (s),pre_eid_shopping,actuated,31.18,1.49
-Faycel (car driver),car wait (s),pre_eid_shopping,junction_only,31.3,0.53
-Faycel (car driver),car wait (s),pre_eid_shopping,traffix_rules,28.06,0.97
-Faycel (car driver),car wait (s),pre_eid_shopping,traffix,28.05,0.7
-Faycel (car driver),car wait (s),pre_eid_shopping,traffix_predictive,35.49,1.49
-Faycel (car driver),car wait (s),pre_eid_shopping,traffix_rl,33.01,1.2
-Faycel (car driver),car wait (s),emergency,fixed,43.22,1.16
-Faycel (car driver),car wait (s),emergency,actuated,29.02,0.96
-Faycel (car driver),car wait (s),emergency,junction_only,27.86,0.89
-Faycel (car driver),car wait (s),emergency,traffix_rules,28.76,0.55
-Faycel (car driver),car wait (s),emergency,traffix,26.88,1.52
-Faycel (car driver),car wait (s),emergency,traffix_predictive,32.09,0.92
-Faycel (car driver),car wait (s),emergency,traffix_rl,30.6,2.03
-Faycel (car driver),car wait (s),incident,fixed,78.62,7.89
-Faycel (car driver),car wait (s),incident,actuated,62.7,7.52
-Faycel (car driver),car wait (s),incident,junction_only,57.24,6.84
-Faycel (car driver),car wait (s),incident,traffix_rules,54.8,6.41
-Faycel (car driver),car wait (s),incident,traffix,60.71,20.19
-Faycel (car driver),car wait (s),incident,traffix_predictive,64.42,20.05
-Faycel (car driver),car wait (s),incident,traffix_rl,59.3,7.61
-Faycel (car driver),car wait (s),combined,fixed,119.77,44.21
-Faycel (car driver),car wait (s),combined,actuated,93.67,23.85
-Faycel (car driver),car wait (s),combined,junction_only,52.27,11.3
-Faycel (car driver),car wait (s),combined,traffix_rules,77.42,21.11
-Faycel (car driver),car wait (s),combined,traffix,78.01,14.83
-Faycel (car driver),car wait (s),combined,traffix_predictive,89.48,31.3
-Faycel (car driver),car wait (s),combined,traffix_rl,91.15,23.87
-Faycel (car driver),P95 trip (s),offpeak,fixed,337.33,21.08
-Faycel (car driver),P95 trip (s),offpeak,actuated,291.67,14.29
-Faycel (car driver),P95 trip (s),offpeak,junction_only,305.0,9.85
-Faycel (car driver),P95 trip (s),offpeak,traffix_rules,294.0,14.18
-Faycel (car driver),P95 trip (s),offpeak,traffix,290.67,9.87
-Faycel (car driver),P95 trip (s),offpeak,traffix_predictive,295.33,13.43
-Faycel (car driver),P95 trip (s),offpeak,traffix_rl,295.0,12.49
-Faycel (car driver),P95 trip (s),morning_peak,fixed,742.33,186.4
-Faycel (car driver),P95 trip (s),morning_peak,actuated,642.67,106.0
-Faycel (car driver),P95 trip (s),morning_peak,junction_only,565.0,96.77
-Faycel (car driver),P95 trip (s),morning_peak,traffix_rules,539.0,59.3
-Faycel (car driver),P95 trip (s),morning_peak,traffix,479.0,88.88
-Faycel (car driver),P95 trip (s),morning_peak,traffix_predictive,483.67,55.08
-Faycel (car driver),P95 trip (s),morning_peak,traffix_rl,525.33,89.59
-Faycel (car driver),P95 trip (s),evening_peak,fixed,459.67,25.74
-Faycel (car driver),P95 trip (s),evening_peak,actuated,416.0,39.23
-Faycel (car driver),P95 trip (s),evening_peak,junction_only,455.0,51.12
-Faycel (car driver),P95 trip (s),evening_peak,traffix_rules,428.33,33.5
-Faycel (car driver),P95 trip (s),evening_peak,traffix,431.67,48.5
-Faycel (car driver),P95 trip (s),evening_peak,traffix_predictive,385.0,18.36
-Faycel (car driver),P95 trip (s),evening_peak,traffix_rl,453.0,28.05
-Faycel (car driver),P95 trip (s),heavy,fixed,1321.67,279.27
-Faycel (car driver),P95 trip (s),heavy,actuated,1205.33,345.27
-Faycel (car driver),P95 trip (s),heavy,junction_only,1403.33,283.47
-Faycel (car driver),P95 trip (s),heavy,traffix_rules,1345.67,107.36
-Faycel (car driver),P95 trip (s),heavy,traffix,1285.33,154.75
-Faycel (car driver),P95 trip (s),heavy,traffix_predictive,1286.33,180.73
-Faycel (car driver),P95 trip (s),heavy,traffix_rl,1571.0,375.26
-Faycel (car driver),P95 trip (s),rain,fixed,1964.67,155.51
-Faycel (car driver),P95 trip (s),rain,actuated,1789.0,179.03
-Faycel (car driver),P95 trip (s),rain,junction_only,1705.67,137.23
-Faycel (car driver),P95 trip (s),rain,traffix_rules,1848.33,90.91
-Faycel (car driver),P95 trip (s),rain,traffix,1738.0,77.38
-Faycel (car driver),P95 trip (s),rain,traffix_predictive,2168.67,114.82
-Faycel (car driver),P95 trip (s),rain,traffix_rl,1901.0,188.66
-Faycel (car driver),P95 trip (s),bus_disruption,fixed,559.33,55.9
-Faycel (car driver),P95 trip (s),bus_disruption,actuated,503.67,75.65
-Faycel (car driver),P95 trip (s),bus_disruption,junction_only,510.33,76.55
-Faycel (car driver),P95 trip (s),bus_disruption,traffix_rules,505.0,49.39
-Faycel (car driver),P95 trip (s),bus_disruption,traffix,497.33,6.66
-Faycel (car driver),P95 trip (s),bus_disruption,traffix_predictive,515.67,44.84
-Faycel (car driver),P95 trip (s),bus_disruption,traffix_rl,524.67,44.0
-Faycel (car driver),P95 trip (s),rush_transition,fixed,988.33,179.51
-Faycel (car driver),P95 trip (s),rush_transition,actuated,702.0,150.69
-Faycel (car driver),P95 trip (s),rush_transition,junction_only,804.67,77.51
-Faycel (car driver),P95 trip (s),rush_transition,traffix_rules,741.33,68.52
-Faycel (car driver),P95 trip (s),rush_transition,traffix,753.67,134.15
-Faycel (car driver),P95 trip (s),rush_transition,traffix_predictive,657.33,122.23
-Faycel (car driver),P95 trip (s),rush_transition,traffix_rl,943.67,271.14
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,fixed,1028.0,204.38
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,actuated,887.0,194.03
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,junction_only,889.33,160.51
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix_rules,857.33,145.89
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix,853.67,163.53
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix_predictive,988.0,42.46
-Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix_rl,863.67,166.02
-Faycel (car driver),P95 trip (s),pre_eid_shopping,fixed,434.33,67.72
-Faycel (car driver),P95 trip (s),pre_eid_shopping,actuated,357.0,7.21
-Faycel (car driver),P95 trip (s),pre_eid_shopping,junction_only,386.67,15.7
-Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix_rules,360.67,11.93
-Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix,353.33,15.53
-Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix_predictive,366.67,9.07
-Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix_rl,402.0,19.97
-Faycel (car driver),P95 trip (s),emergency,fixed,326.0,3.61
-Faycel (car driver),P95 trip (s),emergency,actuated,288.67,4.62
-Faycel (car driver),P95 trip (s),emergency,junction_only,298.33,7.23
-Faycel (car driver),P95 trip (s),emergency,traffix_rules,300.33,4.51
-Faycel (car driver),P95 trip (s),emergency,traffix,290.67,9.29
-Faycel (car driver),P95 trip (s),emergency,traffix_predictive,292.67,0.58
-Faycel (car driver),P95 trip (s),emergency,traffix_rl,303.33,12.66
-Faycel (car driver),P95 trip (s),incident,fixed,510.67,44.11
-Faycel (car driver),P95 trip (s),incident,actuated,448.33,57.06
-Faycel (car driver),P95 trip (s),incident,junction_only,471.33,53.14
-Faycel (car driver),P95 trip (s),incident,traffix_rules,459.67,63.11
-Faycel (car driver),P95 trip (s),incident,traffix,494.33,130.04
-Faycel (car driver),P95 trip (s),incident,traffix_predictive,467.33,108.43
-Faycel (car driver),P95 trip (s),incident,traffix_rl,493.67,58.62
-Faycel (car driver),P95 trip (s),combined,fixed,890.33,317.47
-Faycel (car driver),P95 trip (s),combined,actuated,712.0,130.15
-Faycel (car driver),P95 trip (s),combined,junction_only,703.0,199.02
-Faycel (car driver),P95 trip (s),combined,traffix_rules,832.0,250.29
-Faycel (car driver),P95 trip (s),combined,traffix,840.0,239.63
-Faycel (car driver),P95 trip (s),combined,traffix_predictive,689.0,208.61
-Faycel (car driver),P95 trip (s),combined,traffix_rl,1085.67,283.72
+Faycel (car driver),car wait (s),offpeak,fixed,42.92,2.82
+Faycel (car driver),car wait (s),offpeak,actuated,31.46,4.69
+Faycel (car driver),car wait (s),offpeak,junction_only,27.82,2.12
+Faycel (car driver),car wait (s),offpeak,traffix_rules,26.1,2.57
+Faycel (car driver),car wait (s),offpeak,traffix,25.42,1.81
+Faycel (car driver),car wait (s),offpeak,traffix_predictive,31.29,2.33
+Faycel (car driver),car wait (s),offpeak,traffix_rl,29.19,1.04
+Faycel (car driver),car wait (s),morning_peak,fixed,95.62,12.51
+Faycel (car driver),car wait (s),morning_peak,actuated,75.48,11.36
+Faycel (car driver),car wait (s),morning_peak,junction_only,60.34,10.47
+Faycel (car driver),car wait (s),morning_peak,traffix_rules,61.56,4.8
+Faycel (car driver),car wait (s),morning_peak,traffix,56.07,2.56
+Faycel (car driver),car wait (s),morning_peak,traffix_predictive,66.19,5.19
+Faycel (car driver),car wait (s),morning_peak,traffix_rl,59.97,8.26
+Faycel (car driver),car wait (s),evening_peak,fixed,69.76,3.12
+Faycel (car driver),car wait (s),evening_peak,actuated,50.61,4.79
+Faycel (car driver),car wait (s),evening_peak,junction_only,51.55,3.9
+Faycel (car driver),car wait (s),evening_peak,traffix_rules,48.61,3.91
+Faycel (car driver),car wait (s),evening_peak,traffix,47.01,2.61
+Faycel (car driver),car wait (s),evening_peak,traffix_predictive,51.33,2.42
+Faycel (car driver),car wait (s),evening_peak,traffix_rl,49.46,4.71
+Faycel (car driver),car wait (s),heavy,fixed,215.85,44.23
+Faycel (car driver),car wait (s),heavy,actuated,178.93,31.2
+Faycel (car driver),car wait (s),heavy,junction_only,147.69,11.38
+Faycel (car driver),car wait (s),heavy,traffix_rules,140.92,8.31
+Faycel (car driver),car wait (s),heavy,traffix,158.1,20.46
+Faycel (car driver),car wait (s),heavy,traffix_predictive,186.7,32.08
+Faycel (car driver),car wait (s),heavy,traffix_rl,148.1,16.5
+Faycel (car driver),car wait (s),incident,fixed,75.88,7.54
+Faycel (car driver),car wait (s),incident,actuated,60.21,10.07
+Faycel (car driver),car wait (s),incident,junction_only,55.77,4.56
+Faycel (car driver),car wait (s),incident,traffix_rules,56.77,8.77
+Faycel (car driver),car wait (s),incident,traffix,55.21,6.51
+Faycel (car driver),car wait (s),incident,traffix_predictive,55.56,6.99
+Faycel (car driver),car wait (s),incident,traffix_rl,54.93,5.36
+Faycel (car driver),car wait (s),emergency,fixed,43.82,0.39
+Faycel (car driver),car wait (s),emergency,actuated,29.24,0.67
+Faycel (car driver),car wait (s),emergency,junction_only,28.44,1.09
+Faycel (car driver),car wait (s),emergency,traffix_rules,27.74,0.76
+Faycel (car driver),car wait (s),emergency,traffix,27.29,0.8
+Faycel (car driver),car wait (s),emergency,traffix_predictive,32.28,0.96
+Faycel (car driver),car wait (s),emergency,traffix_rl,29.04,1.27
+Faycel (car driver),car wait (s),rain,fixed,302.45,52.02
+Faycel (car driver),car wait (s),rain,actuated,288.69,30.07
+Faycel (car driver),car wait (s),rain,junction_only,243.49,35.86
+Faycel (car driver),car wait (s),rain,traffix_rules,268.88,47.22
+Faycel (car driver),car wait (s),rain,traffix,250.01,35.68
+Faycel (car driver),car wait (s),rain,traffix_predictive,316.74,47.04
+Faycel (car driver),car wait (s),rain,traffix_rl,233.11,31.08
+Faycel (car driver),car wait (s),bus_disruption,fixed,85.01,14.1
+Faycel (car driver),car wait (s),bus_disruption,actuated,68.45,4.9
+Faycel (car driver),car wait (s),bus_disruption,junction_only,60.7,8.53
+Faycel (car driver),car wait (s),bus_disruption,traffix_rules,57.84,5.99
+Faycel (car driver),car wait (s),bus_disruption,traffix,56.58,6.68
+Faycel (car driver),car wait (s),bus_disruption,traffix_predictive,65.96,10.24
+Faycel (car driver),car wait (s),bus_disruption,traffix_rl,60.04,7.29
+Faycel (car driver),car wait (s),rush_transition,fixed,158.62,0.96
+Faycel (car driver),car wait (s),rush_transition,actuated,89.78,7.06
+Faycel (car driver),car wait (s),rush_transition,junction_only,86.19,24.63
+Faycel (car driver),car wait (s),rush_transition,traffix_rules,71.74,11.28
+Faycel (car driver),car wait (s),rush_transition,traffix,67.97,4.55
+Faycel (car driver),car wait (s),rush_transition,traffix_predictive,96.49,18.43
+Faycel (car driver),car wait (s),rush_transition,traffix_rl,76.97,10.78
+Faycel (car driver),car wait (s),ramadan_pre_iftar,fixed,138.83,24.34
+Faycel (car driver),car wait (s),ramadan_pre_iftar,actuated,133.09,12.33
+Faycel (car driver),car wait (s),ramadan_pre_iftar,junction_only,100.37,12.53
+Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix_rules,93.13,10.22
+Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix,94.28,14.17
+Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix_predictive,142.42,30.94
+Faycel (car driver),car wait (s),ramadan_pre_iftar,traffix_rl,96.0,10.74
+Faycel (car driver),car wait (s),pre_eid_shopping,fixed,52.58,2.89
+Faycel (car driver),car wait (s),pre_eid_shopping,actuated,31.67,1.19
+Faycel (car driver),car wait (s),pre_eid_shopping,junction_only,30.83,1.18
+Faycel (car driver),car wait (s),pre_eid_shopping,traffix_rules,29.16,1.74
+Faycel (car driver),car wait (s),pre_eid_shopping,traffix,26.67,1.24
+Faycel (car driver),car wait (s),pre_eid_shopping,traffix_predictive,34.59,1.87
+Faycel (car driver),car wait (s),pre_eid_shopping,traffix_rl,33.37,0.86
+Faycel (car driver),car wait (s),combined,fixed,107.1,29.92
+Faycel (car driver),car wait (s),combined,actuated,82.98,21.23
+Faycel (car driver),car wait (s),combined,junction_only,52.66,12.56
+Faycel (car driver),car wait (s),combined,traffix_rules,77.52,21.12
+Faycel (car driver),car wait (s),combined,traffix,76.08,16.93
+Faycel (car driver),car wait (s),combined,traffix_predictive,102.77,22.68
+Faycel (car driver),car wait (s),combined,traffix_rl,78.61,19.87
+Faycel (car driver),P95 trip (s),offpeak,fixed,325.0,17.09
+Faycel (car driver),P95 trip (s),offpeak,actuated,300.0,22.27
+Faycel (car driver),P95 trip (s),offpeak,junction_only,299.0,11.27
+Faycel (car driver),P95 trip (s),offpeak,traffix_rules,290.67,21.13
+Faycel (car driver),P95 trip (s),offpeak,traffix,289.67,13.05
+Faycel (car driver),P95 trip (s),offpeak,traffix_predictive,287.0,11.36
+Faycel (car driver),P95 trip (s),offpeak,traffix_rl,303.0,8.54
+Faycel (car driver),P95 trip (s),morning_peak,fixed,620.67,102.87
+Faycel (car driver),P95 trip (s),morning_peak,actuated,522.0,74.1
+Faycel (car driver),P95 trip (s),morning_peak,junction_only,535.67,103.47
+Faycel (car driver),P95 trip (s),morning_peak,traffix_rules,548.67,36.9
+Faycel (car driver),P95 trip (s),morning_peak,traffix,505.0,21.79
+Faycel (car driver),P95 trip (s),morning_peak,traffix_predictive,466.67,23.07
+Faycel (car driver),P95 trip (s),morning_peak,traffix_rl,525.0,73.18
+Faycel (car driver),P95 trip (s),evening_peak,fixed,482.67,11.72
+Faycel (car driver),P95 trip (s),evening_peak,actuated,379.67,12.42
+Faycel (car driver),P95 trip (s),evening_peak,junction_only,455.67,19.4
+Faycel (car driver),P95 trip (s),evening_peak,traffix_rules,439.33,27.47
+Faycel (car driver),P95 trip (s),evening_peak,traffix,427.0,12.49
+Faycel (car driver),P95 trip (s),evening_peak,traffix_predictive,398.0,12.29
+Faycel (car driver),P95 trip (s),evening_peak,traffix_rl,444.67,31.02
+Faycel (car driver),P95 trip (s),heavy,fixed,1349.67,254.59
+Faycel (car driver),P95 trip (s),heavy,actuated,1109.33,279.57
+Faycel (car driver),P95 trip (s),heavy,junction_only,1272.67,43.14
+Faycel (car driver),P95 trip (s),heavy,traffix_rules,1207.0,32.05
+Faycel (car driver),P95 trip (s),heavy,traffix,1343.0,121.06
+Faycel (car driver),P95 trip (s),heavy,traffix_predictive,1118.67,192.58
+Faycel (car driver),P95 trip (s),heavy,traffix_rl,1280.67,18.58
+Faycel (car driver),P95 trip (s),incident,fixed,512.33,43.11
+Faycel (car driver),P95 trip (s),incident,actuated,434.67,56.01
+Faycel (car driver),P95 trip (s),incident,junction_only,467.0,40.36
+Faycel (car driver),P95 trip (s),incident,traffix_rules,478.33,56.08
+Faycel (car driver),P95 trip (s),incident,traffix,470.67,48.17
+Faycel (car driver),P95 trip (s),incident,traffix_predictive,413.33,41.02
+Faycel (car driver),P95 trip (s),incident,traffix_rl,456.67,35.35
+Faycel (car driver),P95 trip (s),emergency,fixed,328.67,6.43
+Faycel (car driver),P95 trip (s),emergency,actuated,288.0,1.73
+Faycel (car driver),P95 trip (s),emergency,junction_only,304.0,5.29
+Faycel (car driver),P95 trip (s),emergency,traffix_rules,293.0,3.46
+Faycel (car driver),P95 trip (s),emergency,traffix,293.33,4.04
+Faycel (car driver),P95 trip (s),emergency,traffix_predictive,293.67,4.16
+Faycel (car driver),P95 trip (s),emergency,traffix_rl,295.0,10.44
+Faycel (car driver),P95 trip (s),rain,fixed,1961.33,242.37
+Faycel (car driver),P95 trip (s),rain,actuated,1838.0,257.37
+Faycel (car driver),P95 trip (s),rain,junction_only,1877.0,201.55
+Faycel (car driver),P95 trip (s),rain,traffix_rules,1929.67,292.76
+Faycel (car driver),P95 trip (s),rain,traffix,1835.33,108.52
+Faycel (car driver),P95 trip (s),rain,traffix_predictive,2108.67,220.55
+Faycel (car driver),P95 trip (s),rain,traffix_rl,1928.0,135.16
+Faycel (car driver),P95 trip (s),bus_disruption,fixed,566.33,89.51
+Faycel (car driver),P95 trip (s),bus_disruption,actuated,461.33,22.94
+Faycel (car driver),P95 trip (s),bus_disruption,junction_only,526.0,54.03
+Faycel (car driver),P95 trip (s),bus_disruption,traffix_rules,525.0,48.57
+Faycel (car driver),P95 trip (s),bus_disruption,traffix,520.67,49.33
+Faycel (car driver),P95 trip (s),bus_disruption,traffix_predictive,470.0,46.87
+Faycel (car driver),P95 trip (s),bus_disruption,traffix_rl,528.0,46.36
+Faycel (car driver),P95 trip (s),rush_transition,fixed,1167.67,71.65
+Faycel (car driver),P95 trip (s),rush_transition,actuated,641.0,55.34
+Faycel (car driver),P95 trip (s),rush_transition,junction_only,865.33,281.31
+Faycel (car driver),P95 trip (s),rush_transition,traffix_rules,717.67,147.7
+Faycel (car driver),P95 trip (s),rush_transition,traffix,685.33,53.78
+Faycel (car driver),P95 trip (s),rush_transition,traffix_predictive,704.0,127.31
+Faycel (car driver),P95 trip (s),rush_transition,traffix_rl,769.33,111.56
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,fixed,930.0,160.53
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,actuated,957.67,61.26
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,junction_only,929.33,177.02
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix_rules,867.33,132.91
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix,864.33,160.49
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix_predictive,974.67,170.19
+Faycel (car driver),P95 trip (s),ramadan_pre_iftar,traffix_rl,864.33,127.03
+Faycel (car driver),P95 trip (s),pre_eid_shopping,fixed,442.33,44.66
+Faycel (car driver),P95 trip (s),pre_eid_shopping,actuated,357.33,7.64
+Faycel (car driver),P95 trip (s),pre_eid_shopping,junction_only,379.67,5.69
+Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix_rules,374.0,38.04
+Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix,344.33,4.51
+Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix_predictive,355.33,21.55
+Faycel (car driver),P95 trip (s),pre_eid_shopping,traffix_rl,401.33,24.83
+Faycel (car driver),P95 trip (s),combined,fixed,829.0,242.51
+Faycel (car driver),P95 trip (s),combined,actuated,671.33,170.06
+Faycel (car driver),P95 trip (s),combined,junction_only,686.67,171.63
+Faycel (car driver),P95 trip (s),combined,traffix_rules,837.0,279.32
+Faycel (car driver),P95 trip (s),combined,traffix,813.67,215.17
+Faycel (car driver),P95 trip (s),combined,traffix_predictive,776.33,183.37
+Faycel (car driver),P95 trip (s),combined,traffix_rl,947.33,267.33
 Faycel (car driver),unfinished trips,offpeak,fixed,0.0,0.0
 Faycel (car driver),unfinished trips,offpeak,actuated,0.0,0.0
 Faycel (car driver),unfinished trips,offpeak,junction_only,0.0,0.0
@@ -363,13 +363,27 @@ Faycel (car driver),unfinished trips,heavy,traffix_rules,0.0,0.0
 Faycel (car driver),unfinished trips,heavy,traffix,0.0,0.0
 Faycel (car driver),unfinished trips,heavy,traffix_predictive,0.0,0.0
 Faycel (car driver),unfinished trips,heavy,traffix_rl,0.0,0.0
-Faycel (car driver),unfinished trips,rain,fixed,254.0,64.65
-Faycel (car driver),unfinished trips,rain,actuated,168.67,45.32
-Faycel (car driver),unfinished trips,rain,junction_only,200.67,22.94
-Faycel (car driver),unfinished trips,rain,traffix_rules,218.0,16.52
-Faycel (car driver),unfinished trips,rain,traffix,202.33,11.37
-Faycel (car driver),unfinished trips,rain,traffix_predictive,406.33,87.29
-Faycel (car driver),unfinished trips,rain,traffix_rl,186.0,47.95
+Faycel (car driver),unfinished trips,incident,fixed,0.0,0.0
+Faycel (car driver),unfinished trips,incident,actuated,0.0,0.0
+Faycel (car driver),unfinished trips,incident,junction_only,0.0,0.0
+Faycel (car driver),unfinished trips,incident,traffix_rules,0.0,0.0
+Faycel (car driver),unfinished trips,incident,traffix,0.0,0.0
+Faycel (car driver),unfinished trips,incident,traffix_predictive,0.0,0.0
+Faycel (car driver),unfinished trips,incident,traffix_rl,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,fixed,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,actuated,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,junction_only,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,traffix_rules,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,traffix,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,traffix_predictive,0.0,0.0
+Faycel (car driver),unfinished trips,emergency,traffix_rl,0.0,0.0
+Faycel (car driver),unfinished trips,rain,fixed,276.67,133.13
+Faycel (car driver),unfinished trips,rain,actuated,179.0,41.33
+Faycel (car driver),unfinished trips,rain,junction_only,197.67,29.96
+Faycel (car driver),unfinished trips,rain,traffix_rules,293.67,179.56
+Faycel (car driver),unfinished trips,rain,traffix,257.33,95.3
+Faycel (car driver),unfinished trips,rain,traffix_predictive,324.67,60.09
+Faycel (car driver),unfinished trips,rain,traffix_rl,204.0,52.94
 Faycel (car driver),unfinished trips,bus_disruption,fixed,0.0,0.0
 Faycel (car driver),unfinished trips,bus_disruption,actuated,0.0,0.0
 Faycel (car driver),unfinished trips,bus_disruption,junction_only,0.0,0.0
@@ -398,20 +412,6 @@ Faycel (car driver),unfinished trips,pre_eid_shopping,traffix_rules,0.0,0.0
 Faycel (car driver),unfinished trips,pre_eid_shopping,traffix,0.0,0.0
 Faycel (car driver),unfinished trips,pre_eid_shopping,traffix_predictive,0.0,0.0
 Faycel (car driver),unfinished trips,pre_eid_shopping,traffix_rl,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,fixed,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,actuated,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,junction_only,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,traffix_rules,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,traffix,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,traffix_predictive,0.0,0.0
-Faycel (car driver),unfinished trips,emergency,traffix_rl,0.0,0.0
-Faycel (car driver),unfinished trips,incident,fixed,0.0,0.0
-Faycel (car driver),unfinished trips,incident,actuated,0.0,0.0
-Faycel (car driver),unfinished trips,incident,junction_only,0.0,0.0
-Faycel (car driver),unfinished trips,incident,traffix_rules,0.0,0.0
-Faycel (car driver),unfinished trips,incident,traffix,0.0,0.0
-Faycel (car driver),unfinished trips,incident,traffix_predictive,0.0,0.0
-Faycel (car driver),unfinished trips,incident,traffix_rl,0.0,0.0
 Faycel (car driver),unfinished trips,combined,fixed,0.0,0.0
 Faycel (car driver),unfinished trips,combined,actuated,0.0,0.0
 Faycel (car driver),unfinished trips,combined,junction_only,0.0,0.0
@@ -419,283 +419,283 @@ Faycel (car driver),unfinished trips,combined,traffix_rules,0.0,0.0
 Faycel (car driver),unfinished trips,combined,traffix,0.0,0.0
 Faycel (car driver),unfinished trips,combined,traffix_predictive,0.0,0.0
 Faycel (car driver),unfinished trips,combined,traffix_rl,0.0,0.0
-Bus driver / Mamadou,bus headway variation,offpeak,fixed,0.39,0.02
-Bus driver / Mamadou,bus headway variation,offpeak,actuated,0.37,0.02
-Bus driver / Mamadou,bus headway variation,offpeak,junction_only,0.37,0.03
-Bus driver / Mamadou,bus headway variation,offpeak,traffix_rules,0.38,0.03
-Bus driver / Mamadou,bus headway variation,offpeak,traffix,0.37,0.03
-Bus driver / Mamadou,bus headway variation,offpeak,traffix_predictive,0.37,0.03
-Bus driver / Mamadou,bus headway variation,offpeak,traffix_rl,0.36,0.02
-Bus driver / Mamadou,bus headway variation,morning_peak,fixed,0.51,0.07
-Bus driver / Mamadou,bus headway variation,morning_peak,actuated,0.43,0.09
-Bus driver / Mamadou,bus headway variation,morning_peak,junction_only,0.42,0.08
-Bus driver / Mamadou,bus headway variation,morning_peak,traffix_rules,0.41,0.08
-Bus driver / Mamadou,bus headway variation,morning_peak,traffix,0.4,0.07
-Bus driver / Mamadou,bus headway variation,morning_peak,traffix_predictive,0.42,0.05
-Bus driver / Mamadou,bus headway variation,morning_peak,traffix_rl,0.41,0.05
+Bus driver / Mamadou,bus headway variation,offpeak,fixed,0.37,0.03
+Bus driver / Mamadou,bus headway variation,offpeak,actuated,0.38,0.02
+Bus driver / Mamadou,bus headway variation,offpeak,junction_only,0.38,0.02
+Bus driver / Mamadou,bus headway variation,offpeak,traffix_rules,0.39,0.04
+Bus driver / Mamadou,bus headway variation,offpeak,traffix,0.38,0.03
+Bus driver / Mamadou,bus headway variation,offpeak,traffix_predictive,0.38,0.02
+Bus driver / Mamadou,bus headway variation,offpeak,traffix_rl,0.37,0.02
+Bus driver / Mamadou,bus headway variation,morning_peak,fixed,0.44,0.06
+Bus driver / Mamadou,bus headway variation,morning_peak,actuated,0.42,0.08
+Bus driver / Mamadou,bus headway variation,morning_peak,junction_only,0.42,0.06
+Bus driver / Mamadou,bus headway variation,morning_peak,traffix_rules,0.42,0.07
+Bus driver / Mamadou,bus headway variation,morning_peak,traffix,0.42,0.06
+Bus driver / Mamadou,bus headway variation,morning_peak,traffix_predictive,0.43,0.07
+Bus driver / Mamadou,bus headway variation,morning_peak,traffix_rl,0.41,0.07
 Bus driver / Mamadou,bus headway variation,evening_peak,fixed,0.46,0.06
-Bus driver / Mamadou,bus headway variation,evening_peak,actuated,0.47,0.07
-Bus driver / Mamadou,bus headway variation,evening_peak,junction_only,0.45,0.05
-Bus driver / Mamadou,bus headway variation,evening_peak,traffix_rules,0.45,0.05
-Bus driver / Mamadou,bus headway variation,evening_peak,traffix,0.46,0.06
-Bus driver / Mamadou,bus headway variation,evening_peak,traffix_predictive,0.43,0.05
-Bus driver / Mamadou,bus headway variation,evening_peak,traffix_rl,0.45,0.05
-Bus driver / Mamadou,bus headway variation,heavy,fixed,0.48,0.12
-Bus driver / Mamadou,bus headway variation,heavy,actuated,0.44,0.11
-Bus driver / Mamadou,bus headway variation,heavy,junction_only,0.36,0.04
-Bus driver / Mamadou,bus headway variation,heavy,traffix_rules,0.38,0.1
-Bus driver / Mamadou,bus headway variation,heavy,traffix,0.36,0.03
-Bus driver / Mamadou,bus headway variation,heavy,traffix_predictive,0.37,0.08
-Bus driver / Mamadou,bus headway variation,heavy,traffix_rl,0.45,0.1
-Bus driver / Mamadou,bus headway variation,rain,fixed,0.77,0.11
-Bus driver / Mamadou,bus headway variation,rain,actuated,0.75,0.12
-Bus driver / Mamadou,bus headway variation,rain,junction_only,0.74,0.2
-Bus driver / Mamadou,bus headway variation,rain,traffix_rules,0.7,0.11
-Bus driver / Mamadou,bus headway variation,rain,traffix,0.69,0.2
-Bus driver / Mamadou,bus headway variation,rain,traffix_predictive,0.74,0.08
-Bus driver / Mamadou,bus headway variation,rain,traffix_rl,0.74,0.01
-Bus driver / Mamadou,bus headway variation,bus_disruption,fixed,0.57,0.04
-Bus driver / Mamadou,bus headway variation,bus_disruption,actuated,0.55,0.06
-Bus driver / Mamadou,bus headway variation,bus_disruption,junction_only,0.54,0.04
-Bus driver / Mamadou,bus headway variation,bus_disruption,traffix_rules,0.53,0.05
-Bus driver / Mamadou,bus headway variation,bus_disruption,traffix,0.53,0.05
-Bus driver / Mamadou,bus headway variation,bus_disruption,traffix_predictive,0.54,0.04
-Bus driver / Mamadou,bus headway variation,bus_disruption,traffix_rl,0.54,0.04
-Bus driver / Mamadou,bus headway variation,rush_transition,fixed,0.45,0.04
+Bus driver / Mamadou,bus headway variation,evening_peak,actuated,0.47,0.06
+Bus driver / Mamadou,bus headway variation,evening_peak,junction_only,0.44,0.05
+Bus driver / Mamadou,bus headway variation,evening_peak,traffix_rules,0.45,0.07
+Bus driver / Mamadou,bus headway variation,evening_peak,traffix,0.44,0.04
+Bus driver / Mamadou,bus headway variation,evening_peak,traffix_predictive,0.45,0.05
+Bus driver / Mamadou,bus headway variation,evening_peak,traffix_rl,0.44,0.06
+Bus driver / Mamadou,bus headway variation,heavy,fixed,0.42,0.09
+Bus driver / Mamadou,bus headway variation,heavy,actuated,0.38,0.02
+Bus driver / Mamadou,bus headway variation,heavy,junction_only,0.35,0.02
+Bus driver / Mamadou,bus headway variation,heavy,traffix_rules,0.36,0.03
+Bus driver / Mamadou,bus headway variation,heavy,traffix,0.36,0.05
+Bus driver / Mamadou,bus headway variation,heavy,traffix_predictive,0.36,0.06
+Bus driver / Mamadou,bus headway variation,heavy,traffix_rl,0.46,0.11
+Bus driver / Mamadou,bus headway variation,incident,fixed,0.37,0.04
+Bus driver / Mamadou,bus headway variation,incident,actuated,0.4,0.01
+Bus driver / Mamadou,bus headway variation,incident,junction_only,0.37,0.03
+Bus driver / Mamadou,bus headway variation,incident,traffix_rules,0.37,0.03
+Bus driver / Mamadou,bus headway variation,incident,traffix,0.37,0.04
+Bus driver / Mamadou,bus headway variation,incident,traffix_predictive,0.38,0.02
+Bus driver / Mamadou,bus headway variation,incident,traffix_rl,0.38,0.02
+Bus driver / Mamadou,bus headway variation,emergency,fixed,0.33,0.0
+Bus driver / Mamadou,bus headway variation,emergency,actuated,0.34,0.01
+Bus driver / Mamadou,bus headway variation,emergency,junction_only,0.32,0.01
+Bus driver / Mamadou,bus headway variation,emergency,traffix_rules,0.33,0.03
+Bus driver / Mamadou,bus headway variation,emergency,traffix,0.33,0.02
+Bus driver / Mamadou,bus headway variation,emergency,traffix_predictive,0.31,0.01
+Bus driver / Mamadou,bus headway variation,emergency,traffix_rl,0.33,0.02
+Bus driver / Mamadou,bus headway variation,rain,fixed,0.7,0.09
+Bus driver / Mamadou,bus headway variation,rain,actuated,0.7,0.06
+Bus driver / Mamadou,bus headway variation,rain,junction_only,0.75,0.13
+Bus driver / Mamadou,bus headway variation,rain,traffix_rules,0.72,0.05
+Bus driver / Mamadou,bus headway variation,rain,traffix,0.73,0.14
+Bus driver / Mamadou,bus headway variation,rain,traffix_predictive,0.67,0.05
+Bus driver / Mamadou,bus headway variation,rain,traffix_rl,0.71,0.09
+Bus driver / Mamadou,bus headway variation,bus_disruption,fixed,0.56,0.04
+Bus driver / Mamadou,bus headway variation,bus_disruption,actuated,0.55,0.03
+Bus driver / Mamadou,bus headway variation,bus_disruption,junction_only,0.55,0.05
+Bus driver / Mamadou,bus headway variation,bus_disruption,traffix_rules,0.53,0.03
+Bus driver / Mamadou,bus headway variation,bus_disruption,traffix,0.54,0.04
+Bus driver / Mamadou,bus headway variation,bus_disruption,traffix_predictive,0.54,0.05
+Bus driver / Mamadou,bus headway variation,bus_disruption,traffix_rl,0.53,0.04
+Bus driver / Mamadou,bus headway variation,rush_transition,fixed,0.46,0.03
 Bus driver / Mamadou,bus headway variation,rush_transition,actuated,0.41,0.01
 Bus driver / Mamadou,bus headway variation,rush_transition,junction_only,0.4,0.01
-Bus driver / Mamadou,bus headway variation,rush_transition,traffix_rules,0.41,0.02
-Bus driver / Mamadou,bus headway variation,rush_transition,traffix,0.39,0.02
-Bus driver / Mamadou,bus headway variation,rush_transition,traffix_predictive,0.39,0.02
-Bus driver / Mamadou,bus headway variation,rush_transition,traffix_rl,0.41,0.03
-Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,fixed,0.42,0.03
-Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,actuated,0.38,0.06
-Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,junction_only,0.37,0.04
+Bus driver / Mamadou,bus headway variation,rush_transition,traffix_rules,0.4,0.01
+Bus driver / Mamadou,bus headway variation,rush_transition,traffix,0.4,0.01
+Bus driver / Mamadou,bus headway variation,rush_transition,traffix_predictive,0.4,0.02
+Bus driver / Mamadou,bus headway variation,rush_transition,traffix_rl,0.4,0.03
+Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,fixed,0.4,0.04
+Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,actuated,0.39,0.05
+Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,junction_only,0.38,0.06
 Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix_rules,0.38,0.05
-Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix,0.35,0.06
-Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix_predictive,0.37,0.07
-Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix_rl,0.37,0.04
+Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix,0.36,0.04
+Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix_predictive,0.39,0.04
+Bus driver / Mamadou,bus headway variation,ramadan_pre_iftar,traffix_rl,0.4,0.04
 Bus driver / Mamadou,bus headway variation,pre_eid_shopping,fixed,0.39,0.05
 Bus driver / Mamadou,bus headway variation,pre_eid_shopping,actuated,0.38,0.06
-Bus driver / Mamadou,bus headway variation,pre_eid_shopping,junction_only,0.39,0.05
-Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix_rules,0.38,0.03
+Bus driver / Mamadou,bus headway variation,pre_eid_shopping,junction_only,0.39,0.06
+Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix_rules,0.38,0.04
 Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix,0.38,0.03
-Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix_predictive,0.38,0.05
-Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix_rl,0.36,0.06
-Bus driver / Mamadou,bus headway variation,emergency,fixed,0.33,0.01
-Bus driver / Mamadou,bus headway variation,emergency,actuated,0.33,0.01
-Bus driver / Mamadou,bus headway variation,emergency,junction_only,0.33,0.01
-Bus driver / Mamadou,bus headway variation,emergency,traffix_rules,0.33,0.01
-Bus driver / Mamadou,bus headway variation,emergency,traffix,0.32,0.01
-Bus driver / Mamadou,bus headway variation,emergency,traffix_predictive,0.32,0.02
-Bus driver / Mamadou,bus headway variation,emergency,traffix_rl,0.32,0.01
-Bus driver / Mamadou,bus headway variation,incident,fixed,0.38,0.04
-Bus driver / Mamadou,bus headway variation,incident,actuated,0.4,0.02
-Bus driver / Mamadou,bus headway variation,incident,junction_only,0.36,0.02
-Bus driver / Mamadou,bus headway variation,incident,traffix_rules,0.38,0.02
-Bus driver / Mamadou,bus headway variation,incident,traffix,0.38,0.02
-Bus driver / Mamadou,bus headway variation,incident,traffix_predictive,0.38,0.02
-Bus driver / Mamadou,bus headway variation,incident,traffix_rl,0.36,0.03
-Bus driver / Mamadou,bus headway variation,combined,fixed,0.39,0.03
-Bus driver / Mamadou,bus headway variation,combined,actuated,0.37,0.01
-Bus driver / Mamadou,bus headway variation,combined,junction_only,0.36,0.03
-Bus driver / Mamadou,bus headway variation,combined,traffix_rules,0.38,0.04
-Bus driver / Mamadou,bus headway variation,combined,traffix,0.4,0.07
-Bus driver / Mamadou,bus headway variation,combined,traffix_predictive,0.36,0.02
-Bus driver / Mamadou,bus headway variation,combined,traffix_rl,0.4,0.0
-Bus driver / Mamadou,bus trip (s),offpeak,fixed,256.76,8.44
-Bus driver / Mamadou,bus trip (s),offpeak,actuated,226.7,0.96
-Bus driver / Mamadou,bus trip (s),offpeak,junction_only,225.28,2.94
-Bus driver / Mamadou,bus trip (s),offpeak,traffix_rules,222.25,1.26
-Bus driver / Mamadou,bus trip (s),offpeak,traffix,218.06,2.7
-Bus driver / Mamadou,bus trip (s),offpeak,traffix_predictive,220.03,3.23
-Bus driver / Mamadou,bus trip (s),offpeak,traffix_rl,222.78,1.13
-Bus driver / Mamadou,bus trip (s),morning_peak,fixed,324.62,49.07
-Bus driver / Mamadou,bus trip (s),morning_peak,actuated,256.18,3.38
-Bus driver / Mamadou,bus trip (s),morning_peak,junction_only,248.71,4.27
-Bus driver / Mamadou,bus trip (s),morning_peak,traffix_rules,248.35,1.72
-Bus driver / Mamadou,bus trip (s),morning_peak,traffix,238.73,4.07
-Bus driver / Mamadou,bus trip (s),morning_peak,traffix_predictive,238.91,5.6
-Bus driver / Mamadou,bus trip (s),morning_peak,traffix_rl,250.57,13.93
-Bus driver / Mamadou,bus trip (s),evening_peak,fixed,277.99,7.49
-Bus driver / Mamadou,bus trip (s),evening_peak,actuated,247.7,5.17
-Bus driver / Mamadou,bus trip (s),evening_peak,junction_only,242.82,3.26
-Bus driver / Mamadou,bus trip (s),evening_peak,traffix_rules,237.74,2.44
-Bus driver / Mamadou,bus trip (s),evening_peak,traffix,244.72,13.14
-Bus driver / Mamadou,bus trip (s),evening_peak,traffix_predictive,234.34,4.49
-Bus driver / Mamadou,bus trip (s),evening_peak,traffix_rl,236.82,3.47
-Bus driver / Mamadou,bus trip (s),heavy,fixed,412.85,68.8
-Bus driver / Mamadou,bus trip (s),heavy,actuated,351.63,59.61
-Bus driver / Mamadou,bus trip (s),heavy,junction_only,328.41,36.64
-Bus driver / Mamadou,bus trip (s),heavy,traffix_rules,341.89,47.21
-Bus driver / Mamadou,bus trip (s),heavy,traffix,329.56,38.83
-Bus driver / Mamadou,bus trip (s),heavy,traffix_predictive,289.91,12.77
-Bus driver / Mamadou,bus trip (s),heavy,traffix_rl,413.35,150.69
-Bus driver / Mamadou,bus trip (s),rain,fixed,532.22,11.76
-Bus driver / Mamadou,bus trip (s),rain,actuated,480.07,32.64
-Bus driver / Mamadou,bus trip (s),rain,junction_only,509.6,97.65
-Bus driver / Mamadou,bus trip (s),rain,traffix_rules,484.28,90.22
-Bus driver / Mamadou,bus trip (s),rain,traffix,447.3,31.57
-Bus driver / Mamadou,bus trip (s),rain,traffix_predictive,482.76,44.46
-Bus driver / Mamadou,bus trip (s),rain,traffix_rl,510.36,105.44
-Bus driver / Mamadou,bus trip (s),bus_disruption,fixed,267.86,8.26
-Bus driver / Mamadou,bus trip (s),bus_disruption,actuated,242.14,14.41
-Bus driver / Mamadou,bus trip (s),bus_disruption,junction_only,239.83,7.93
-Bus driver / Mamadou,bus trip (s),bus_disruption,traffix_rules,237.13,6.99
-Bus driver / Mamadou,bus trip (s),bus_disruption,traffix,230.59,2.9
-Bus driver / Mamadou,bus trip (s),bus_disruption,traffix_predictive,228.62,4.39
-Bus driver / Mamadou,bus trip (s),bus_disruption,traffix_rl,234.9,8.69
-Bus driver / Mamadou,bus trip (s),rush_transition,fixed,343.54,32.48
-Bus driver / Mamadou,bus trip (s),rush_transition,actuated,257.61,5.12
-Bus driver / Mamadou,bus trip (s),rush_transition,junction_only,257.48,3.5
-Bus driver / Mamadou,bus trip (s),rush_transition,traffix_rules,250.17,6.19
-Bus driver / Mamadou,bus trip (s),rush_transition,traffix,245.31,2.6
-Bus driver / Mamadou,bus trip (s),rush_transition,traffix_predictive,238.15,4.42
-Bus driver / Mamadou,bus trip (s),rush_transition,traffix_rl,271.68,31.15
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,fixed,340.02,33.73
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,actuated,280.99,22.24
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,junction_only,275.74,8.56
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix_rules,263.59,10.61
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix,267.99,17.52
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix_predictive,248.26,10.34
-Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix_rl,265.5,12.12
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,fixed,246.82,3.42
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,actuated,221.77,3.69
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,junction_only,224.79,2.8
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix_rules,221.63,4.97
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix,223.56,3.15
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix_predictive,220.2,0.62
-Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix_rl,216.47,3.06
-Bus driver / Mamadou,bus trip (s),emergency,fixed,254.46,4.14
-Bus driver / Mamadou,bus trip (s),emergency,actuated,225.9,4.19
-Bus driver / Mamadou,bus trip (s),emergency,junction_only,225.15,4.21
-Bus driver / Mamadou,bus trip (s),emergency,traffix_rules,224.9,4.99
-Bus driver / Mamadou,bus trip (s),emergency,traffix,220.15,3.57
-Bus driver / Mamadou,bus trip (s),emergency,traffix_predictive,218.54,5.39
-Bus driver / Mamadou,bus trip (s),emergency,traffix_rl,219.02,0.66
-Bus driver / Mamadou,bus trip (s),incident,fixed,273.63,7.92
-Bus driver / Mamadou,bus trip (s),incident,actuated,243.19,2.69
-Bus driver / Mamadou,bus trip (s),incident,junction_only,246.73,4.41
-Bus driver / Mamadou,bus trip (s),incident,traffix_rules,242.58,2.59
-Bus driver / Mamadou,bus trip (s),incident,traffix,249.0,14.42
-Bus driver / Mamadou,bus trip (s),incident,traffix_predictive,244.84,29.59
-Bus driver / Mamadou,bus trip (s),incident,traffix_rl,239.52,3.76
-Bus driver / Mamadou,bus trip (s),combined,fixed,342.03,26.89
-Bus driver / Mamadou,bus trip (s),combined,actuated,289.27,21.87
-Bus driver / Mamadou,bus trip (s),combined,junction_only,278.3,22.32
-Bus driver / Mamadou,bus trip (s),combined,traffix_rules,293.02,24.93
-Bus driver / Mamadou,bus trip (s),combined,traffix,300.98,4.71
-Bus driver / Mamadou,bus trip (s),combined,traffix_predictive,267.36,15.78
-Bus driver / Mamadou,bus trip (s),combined,traffix_rl,349.19,40.22
-Touhami (ambulance),ambulance trip (s),emergency,fixed,143.89,20.74
-Touhami (ambulance),ambulance trip (s),emergency,actuated,132.67,24.38
-Touhami (ambulance),ambulance trip (s),emergency,junction_only,105.33,13.1
-Touhami (ambulance),ambulance trip (s),emergency,traffix_rules,96.0,10.11
-Touhami (ambulance),ambulance trip (s),emergency,traffix,95.11,6.66
-Touhami (ambulance),ambulance trip (s),emergency,traffix_predictive,93.82,8.6
-Touhami (ambulance),ambulance trip (s),emergency,traffix_rl,96.0,10.62
-Touhami (ambulance),ambulance trip (s),combined,fixed,271.0,89.84
-Touhami (ambulance),ambulance trip (s),combined,actuated,231.2,118.77
-Touhami (ambulance),ambulance trip (s),combined,junction_only,157.13,48.13
-Touhami (ambulance),ambulance trip (s),combined,traffix_rules,144.87,41.04
-Touhami (ambulance),ambulance trip (s),combined,traffix,170.2,57.7
-Touhami (ambulance),ambulance trip (s),combined,traffix_predictive,141.2,45.9
-Touhami (ambulance),ambulance trip (s),combined,traffix_rl,160.33,46.87
-Touhami (ambulance),ambulance stopped (s),emergency,fixed,33.52,11.4
-Touhami (ambulance),ambulance stopped (s),emergency,actuated,24.48,15.4
-Touhami (ambulance),ambulance stopped (s),emergency,junction_only,4.78,3.39
-Touhami (ambulance),ambulance stopped (s),emergency,traffix_rules,1.22,0.44
-Touhami (ambulance),ambulance stopped (s),emergency,traffix,1.7,1.06
-Touhami (ambulance),ambulance stopped (s),emergency,traffix_predictive,0.89,0.84
-Touhami (ambulance),ambulance stopped (s),emergency,traffix_rl,1.56,1.35
-Touhami (ambulance),ambulance stopped (s),combined,fixed,91.73,66.2
-Touhami (ambulance),ambulance stopped (s),combined,actuated,74.47,85.24
-Touhami (ambulance),ambulance stopped (s),combined,junction_only,6.53,7.02
-Touhami (ambulance),ambulance stopped (s),combined,traffix_rules,9.4,6.92
-Touhami (ambulance),ambulance stopped (s),combined,traffix,31.4,29.2
-Touhami (ambulance),ambulance stopped (s),combined,traffix_predictive,5.0,7.48
-Touhami (ambulance),ambulance stopped (s),combined,traffix_rl,8.4,5.63
-Sustainability,CO2 per trip (g),offpeak,fixed,382.75,10.31
-Sustainability,CO2 per trip (g),offpeak,actuated,353.94,9.14
-Sustainability,CO2 per trip (g),offpeak,junction_only,360.17,7.81
-Sustainability,CO2 per trip (g),offpeak,traffix_rules,352.83,6.31
-Sustainability,CO2 per trip (g),offpeak,traffix,349.52,5.15
-Sustainability,CO2 per trip (g),offpeak,traffix_predictive,353.77,8.04
-Sustainability,CO2 per trip (g),offpeak,traffix_rl,353.48,6.56
-Sustainability,CO2 per trip (g),morning_peak,fixed,553.23,74.28
-Sustainability,CO2 per trip (g),morning_peak,actuated,517.85,51.83
-Sustainability,CO2 per trip (g),morning_peak,junction_only,476.21,40.85
-Sustainability,CO2 per trip (g),morning_peak,traffix_rules,463.2,29.66
-Sustainability,CO2 per trip (g),morning_peak,traffix,442.15,38.24
-Sustainability,CO2 per trip (g),morning_peak,traffix_predictive,450.66,26.09
-Sustainability,CO2 per trip (g),morning_peak,traffix_rl,465.42,39.06
-Sustainability,CO2 per trip (g),evening_peak,fixed,440.92,4.79
-Sustainability,CO2 per trip (g),evening_peak,actuated,418.49,12.77
-Sustainability,CO2 per trip (g),evening_peak,junction_only,429.41,20.78
-Sustainability,CO2 per trip (g),evening_peak,traffix_rules,417.74,13.1
-Sustainability,CO2 per trip (g),evening_peak,traffix,422.82,23.61
-Sustainability,CO2 per trip (g),evening_peak,traffix_predictive,399.94,10.28
-Sustainability,CO2 per trip (g),evening_peak,traffix_rl,431.0,6.22
-Sustainability,CO2 per trip (g),heavy,fixed,795.6,100.71
-Sustainability,CO2 per trip (g),heavy,actuated,751.95,132.81
-Sustainability,CO2 per trip (g),heavy,junction_only,819.28,122.89
-Sustainability,CO2 per trip (g),heavy,traffix_rules,789.23,42.06
-Sustainability,CO2 per trip (g),heavy,traffix,783.81,67.19
-Sustainability,CO2 per trip (g),heavy,traffix_predictive,786.09,54.13
-Sustainability,CO2 per trip (g),heavy,traffix_rl,873.39,154.22
-Sustainability,CO2 per trip (g),rain,fixed,956.44,106.2
-Sustainability,CO2 per trip (g),rain,actuated,883.84,57.08
-Sustainability,CO2 per trip (g),rain,junction_only,869.6,44.67
-Sustainability,CO2 per trip (g),rain,traffix_rules,939.23,68.73
-Sustainability,CO2 per trip (g),rain,traffix,867.46,55.29
-Sustainability,CO2 per trip (g),rain,traffix_predictive,966.87,72.51
-Sustainability,CO2 per trip (g),rain,traffix_rl,951.69,70.29
-Sustainability,CO2 per trip (g),bus_disruption,fixed,481.28,29.36
-Sustainability,CO2 per trip (g),bus_disruption,actuated,461.54,39.36
-Sustainability,CO2 per trip (g),bus_disruption,junction_only,459.07,30.42
-Sustainability,CO2 per trip (g),bus_disruption,traffix_rules,450.24,22.12
-Sustainability,CO2 per trip (g),bus_disruption,traffix,441.81,12.27
-Sustainability,CO2 per trip (g),bus_disruption,traffix_predictive,460.69,28.51
-Sustainability,CO2 per trip (g),bus_disruption,traffix_rl,459.96,28.32
-Sustainability,CO2 per trip (g),rush_transition,fixed,620.86,57.96
-Sustainability,CO2 per trip (g),rush_transition,actuated,520.67,42.37
-Sustainability,CO2 per trip (g),rush_transition,junction_only,538.11,26.44
-Sustainability,CO2 per trip (g),rush_transition,traffix_rules,518.01,26.03
-Sustainability,CO2 per trip (g),rush_transition,traffix,515.68,38.06
-Sustainability,CO2 per trip (g),rush_transition,traffix_predictive,497.1,41.09
-Sustainability,CO2 per trip (g),rush_transition,traffix_rl,587.24,91.34
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,fixed,649.32,64.37
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,actuated,606.1,63.77
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,junction_only,604.93,49.96
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix_rules,585.92,46.75
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix,585.64,47.04
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix_predictive,620.29,11.78
-Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix_rl,592.38,52.07
-Sustainability,CO2 per trip (g),pre_eid_shopping,fixed,407.66,11.85
-Sustainability,CO2 per trip (g),pre_eid_shopping,actuated,365.79,2.84
-Sustainability,CO2 per trip (g),pre_eid_shopping,junction_only,378.33,2.3
-Sustainability,CO2 per trip (g),pre_eid_shopping,traffix_rules,365.8,2.84
-Sustainability,CO2 per trip (g),pre_eid_shopping,traffix,363.27,1.27
-Sustainability,CO2 per trip (g),pre_eid_shopping,traffix_predictive,368.48,5.74
-Sustainability,CO2 per trip (g),pre_eid_shopping,traffix_rl,379.15,3.53
-Sustainability,CO2 per trip (g),emergency,fixed,378.48,1.56
-Sustainability,CO2 per trip (g),emergency,actuated,351.29,2.87
-Sustainability,CO2 per trip (g),emergency,junction_only,355.65,2.58
-Sustainability,CO2 per trip (g),emergency,traffix_rules,356.59,2.49
-Sustainability,CO2 per trip (g),emergency,traffix,349.66,4.76
-Sustainability,CO2 per trip (g),emergency,traffix_predictive,351.86,0.44
-Sustainability,CO2 per trip (g),emergency,traffix_rl,358.26,6.96
-Sustainability,CO2 per trip (g),incident,fixed,469.68,20.99
-Sustainability,CO2 per trip (g),incident,actuated,433.34,20.83
-Sustainability,CO2 per trip (g),incident,junction_only,447.35,23.64
-Sustainability,CO2 per trip (g),incident,traffix_rules,440.05,24.94
-Sustainability,CO2 per trip (g),incident,traffix,453.82,58.32
-Sustainability,CO2 per trip (g),incident,traffix_predictive,440.11,51.47
-Sustainability,CO2 per trip (g),incident,traffix_rl,453.56,27.52
-Sustainability,CO2 per trip (g),combined,fixed,599.11,130.02
-Sustainability,CO2 per trip (g),combined,actuated,526.61,65.12
-Sustainability,CO2 per trip (g),combined,junction_only,502.9,77.95
-Sustainability,CO2 per trip (g),combined,traffix_rules,569.04,103.41
-Sustainability,CO2 per trip (g),combined,traffix,566.22,83.55
-Sustainability,CO2 per trip (g),combined,traffix_predictive,523.28,93.16
-Sustainability,CO2 per trip (g),combined,traffix_rl,644.64,111.3
+Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix_predictive,0.38,0.03
+Bus driver / Mamadou,bus headway variation,pre_eid_shopping,traffix_rl,0.37,0.03
+Bus driver / Mamadou,bus headway variation,combined,fixed,0.4,0.01
+Bus driver / Mamadou,bus headway variation,combined,actuated,0.37,0.03
+Bus driver / Mamadou,bus headway variation,combined,junction_only,0.36,0.05
+Bus driver / Mamadou,bus headway variation,combined,traffix_rules,0.37,0.03
+Bus driver / Mamadou,bus headway variation,combined,traffix,0.35,0.03
+Bus driver / Mamadou,bus headway variation,combined,traffix_predictive,0.4,0.06
+Bus driver / Mamadou,bus headway variation,combined,traffix_rl,0.42,0.06
+Bus driver / Mamadou,bus trip (s),offpeak,fixed,251.86,4.4
+Bus driver / Mamadou,bus trip (s),offpeak,actuated,228.52,2.98
+Bus driver / Mamadou,bus trip (s),offpeak,junction_only,226.01,4.14
+Bus driver / Mamadou,bus trip (s),offpeak,traffix_rules,224.89,3.5
+Bus driver / Mamadou,bus trip (s),offpeak,traffix,222.38,1.24
+Bus driver / Mamadou,bus trip (s),offpeak,traffix_predictive,219.52,3.82
+Bus driver / Mamadou,bus trip (s),offpeak,traffix_rl,219.53,3.55
+Bus driver / Mamadou,bus trip (s),morning_peak,fixed,286.56,7.01
+Bus driver / Mamadou,bus trip (s),morning_peak,actuated,250.15,2.79
+Bus driver / Mamadou,bus trip (s),morning_peak,junction_only,243.86,7.74
+Bus driver / Mamadou,bus trip (s),morning_peak,traffix_rules,242.55,1.95
+Bus driver / Mamadou,bus trip (s),morning_peak,traffix,240.68,0.78
+Bus driver / Mamadou,bus trip (s),morning_peak,traffix_predictive,235.09,3.83
+Bus driver / Mamadou,bus trip (s),morning_peak,traffix_rl,243.53,8.82
+Bus driver / Mamadou,bus trip (s),evening_peak,fixed,280.83,10.21
+Bus driver / Mamadou,bus trip (s),evening_peak,actuated,238.22,5.81
+Bus driver / Mamadou,bus trip (s),evening_peak,junction_only,240.63,1.36
+Bus driver / Mamadou,bus trip (s),evening_peak,traffix_rules,240.46,5.21
+Bus driver / Mamadou,bus trip (s),evening_peak,traffix,235.79,4.06
+Bus driver / Mamadou,bus trip (s),evening_peak,traffix_predictive,228.8,5.44
+Bus driver / Mamadou,bus trip (s),evening_peak,traffix_rl,241.21,4.85
+Bus driver / Mamadou,bus trip (s),heavy,fixed,396.14,72.16
+Bus driver / Mamadou,bus trip (s),heavy,actuated,305.83,17.14
+Bus driver / Mamadou,bus trip (s),heavy,junction_only,324.39,25.28
+Bus driver / Mamadou,bus trip (s),heavy,traffix_rules,322.1,24.9
+Bus driver / Mamadou,bus trip (s),heavy,traffix,340.38,38.04
+Bus driver / Mamadou,bus trip (s),heavy,traffix_predictive,290.32,16.3
+Bus driver / Mamadou,bus trip (s),heavy,traffix_rl,347.98,54.55
+Bus driver / Mamadou,bus trip (s),incident,fixed,275.37,6.04
+Bus driver / Mamadou,bus trip (s),incident,actuated,244.17,6.4
+Bus driver / Mamadou,bus trip (s),incident,junction_only,246.28,0.25
+Bus driver / Mamadou,bus trip (s),incident,traffix_rules,241.32,3.72
+Bus driver / Mamadou,bus trip (s),incident,traffix,239.33,1.84
+Bus driver / Mamadou,bus trip (s),incident,traffix_predictive,233.77,4.85
+Bus driver / Mamadou,bus trip (s),incident,traffix_rl,236.97,3.61
+Bus driver / Mamadou,bus trip (s),emergency,fixed,252.12,5.5
+Bus driver / Mamadou,bus trip (s),emergency,actuated,223.68,3.81
+Bus driver / Mamadou,bus trip (s),emergency,junction_only,226.39,1.41
+Bus driver / Mamadou,bus trip (s),emergency,traffix_rules,223.67,5.83
+Bus driver / Mamadou,bus trip (s),emergency,traffix,221.54,0.96
+Bus driver / Mamadou,bus trip (s),emergency,traffix_predictive,217.38,1.85
+Bus driver / Mamadou,bus trip (s),emergency,traffix_rl,220.19,0.78
+Bus driver / Mamadou,bus trip (s),rain,fixed,534.68,52.58
+Bus driver / Mamadou,bus trip (s),rain,actuated,486.88,38.7
+Bus driver / Mamadou,bus trip (s),rain,junction_only,529.8,106.2
+Bus driver / Mamadou,bus trip (s),rain,traffix_rules,536.68,98.51
+Bus driver / Mamadou,bus trip (s),rain,traffix,491.42,81.4
+Bus driver / Mamadou,bus trip (s),rain,traffix_predictive,467.63,57.88
+Bus driver / Mamadou,bus trip (s),rain,traffix_rl,500.5,85.61
+Bus driver / Mamadou,bus trip (s),bus_disruption,fixed,268.8,10.48
+Bus driver / Mamadou,bus trip (s),bus_disruption,actuated,240.06,5.71
+Bus driver / Mamadou,bus trip (s),bus_disruption,junction_only,241.1,4.46
+Bus driver / Mamadou,bus trip (s),bus_disruption,traffix_rules,237.35,4.24
+Bus driver / Mamadou,bus trip (s),bus_disruption,traffix,234.68,2.23
+Bus driver / Mamadou,bus trip (s),bus_disruption,traffix_predictive,229.3,2.69
+Bus driver / Mamadou,bus trip (s),bus_disruption,traffix_rl,239.74,12.51
+Bus driver / Mamadou,bus trip (s),rush_transition,fixed,359.57,38.44
+Bus driver / Mamadou,bus trip (s),rush_transition,actuated,254.51,10.44
+Bus driver / Mamadou,bus trip (s),rush_transition,junction_only,258.01,6.94
+Bus driver / Mamadou,bus trip (s),rush_transition,traffix_rules,248.19,3.07
+Bus driver / Mamadou,bus trip (s),rush_transition,traffix,242.24,5.25
+Bus driver / Mamadou,bus trip (s),rush_transition,traffix_predictive,242.42,3.07
+Bus driver / Mamadou,bus trip (s),rush_transition,traffix_rl,262.92,15.34
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,fixed,314.13,6.81
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,actuated,276.43,2.95
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,junction_only,271.83,11.44
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix_rules,264.76,6.06
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix,266.32,15.0
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix_predictive,256.49,37.07
+Bus driver / Mamadou,bus trip (s),ramadan_pre_iftar,traffix_rl,289.22,41.43
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,fixed,248.38,3.09
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,actuated,220.69,4.64
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,junction_only,223.66,2.59
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix_rules,224.62,3.83
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix,219.68,3.07
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix_predictive,221.1,6.6
+Bus driver / Mamadou,bus trip (s),pre_eid_shopping,traffix_rl,221.34,2.74
+Bus driver / Mamadou,bus trip (s),combined,fixed,340.67,46.49
+Bus driver / Mamadou,bus trip (s),combined,actuated,283.65,20.36
+Bus driver / Mamadou,bus trip (s),combined,junction_only,281.81,23.63
+Bus driver / Mamadou,bus trip (s),combined,traffix_rules,301.88,35.27
+Bus driver / Mamadou,bus trip (s),combined,traffix,290.09,19.24
+Bus driver / Mamadou,bus trip (s),combined,traffix_predictive,283.91,22.29
+Bus driver / Mamadou,bus trip (s),combined,traffix_rl,350.35,60.73
+Touhami (ambulance),ambulance trip (s),emergency,fixed,141.33,18.6
+Touhami (ambulance),ambulance trip (s),emergency,actuated,126.63,14.52
+Touhami (ambulance),ambulance trip (s),emergency,junction_only,108.67,12.61
+Touhami (ambulance),ambulance trip (s),emergency,traffix_rules,97.56,6.21
+Touhami (ambulance),ambulance trip (s),emergency,traffix,98.63,9.5
+Touhami (ambulance),ambulance trip (s),emergency,traffix_predictive,96.7,10.32
+Touhami (ambulance),ambulance trip (s),emergency,traffix_rl,97.3,11.41
+Touhami (ambulance),ambulance trip (s),combined,fixed,346.0,104.16
+Touhami (ambulance),ambulance trip (s),combined,actuated,227.73,56.63
+Touhami (ambulance),ambulance trip (s),combined,junction_only,173.0,75.62
+Touhami (ambulance),ambulance trip (s),combined,traffix_rules,157.47,45.12
+Touhami (ambulance),ambulance trip (s),combined,traffix,160.73,50.11
+Touhami (ambulance),ambulance trip (s),combined,traffix_predictive,153.47,46.31
+Touhami (ambulance),ambulance trip (s),combined,traffix_rl,181.13,55.91
+Touhami (ambulance),ambulance stopped (s),emergency,fixed,32.96,9.89
+Touhami (ambulance),ambulance stopped (s),emergency,actuated,18.78,8.19
+Touhami (ambulance),ambulance stopped (s),emergency,junction_only,5.67,2.08
+Touhami (ambulance),ambulance stopped (s),emergency,traffix_rules,1.78,0.48
+Touhami (ambulance),ambulance stopped (s),emergency,traffix,2.11,1.74
+Touhami (ambulance),ambulance stopped (s),emergency,traffix_predictive,1.93,0.86
+Touhami (ambulance),ambulance stopped (s),emergency,traffix_rl,1.85,2.06
+Touhami (ambulance),ambulance stopped (s),combined,fixed,139.33,59.0
+Touhami (ambulance),ambulance stopped (s),combined,actuated,66.67,26.47
+Touhami (ambulance),ambulance stopped (s),combined,junction_only,11.87,14.11
+Touhami (ambulance),ambulance stopped (s),combined,traffix_rules,11.4,15.21
+Touhami (ambulance),ambulance stopped (s),combined,traffix,11.27,13.43
+Touhami (ambulance),ambulance stopped (s),combined,traffix_predictive,22.13,31.04
+Touhami (ambulance),ambulance stopped (s),combined,traffix_rl,6.53,9.08
+Sustainability,CO2 per trip (g),offpeak,fixed,378.54,7.88
+Sustainability,CO2 per trip (g),offpeak,actuated,357.54,12.11
+Sustainability,CO2 per trip (g),offpeak,junction_only,357.3,6.92
+Sustainability,CO2 per trip (g),offpeak,traffix_rules,352.19,9.63
+Sustainability,CO2 per trip (g),offpeak,traffix,348.34,6.77
+Sustainability,CO2 per trip (g),offpeak,traffix_predictive,350.24,7.63
+Sustainability,CO2 per trip (g),offpeak,traffix_rl,357.03,4.97
+Sustainability,CO2 per trip (g),morning_peak,fixed,511.28,34.06
+Sustainability,CO2 per trip (g),morning_peak,actuated,463.64,31.2
+Sustainability,CO2 per trip (g),morning_peak,junction_only,464.5,41.02
+Sustainability,CO2 per trip (g),morning_peak,traffix_rules,468.45,21.15
+Sustainability,CO2 per trip (g),morning_peak,traffix,448.31,13.34
+Sustainability,CO2 per trip (g),morning_peak,traffix_predictive,441.54,15.31
+Sustainability,CO2 per trip (g),morning_peak,traffix_rl,460.54,33.4
+Sustainability,CO2 per trip (g),evening_peak,fixed,447.94,7.32
+Sustainability,CO2 per trip (g),evening_peak,actuated,406.43,11.59
+Sustainability,CO2 per trip (g),evening_peak,junction_only,431.79,11.6
+Sustainability,CO2 per trip (g),evening_peak,traffix_rules,422.64,13.11
+Sustainability,CO2 per trip (g),evening_peak,traffix,416.01,7.76
+Sustainability,CO2 per trip (g),evening_peak,traffix_predictive,403.85,5.98
+Sustainability,CO2 per trip (g),evening_peak,traffix_rl,423.68,14.37
+Sustainability,CO2 per trip (g),heavy,fixed,783.24,84.15
+Sustainability,CO2 per trip (g),heavy,actuated,706.15,65.48
+Sustainability,CO2 per trip (g),heavy,junction_only,763.38,31.66
+Sustainability,CO2 per trip (g),heavy,traffix_rules,750.71,28.71
+Sustainability,CO2 per trip (g),heavy,traffix,788.56,53.79
+Sustainability,CO2 per trip (g),heavy,traffix_predictive,734.16,71.05
+Sustainability,CO2 per trip (g),heavy,traffix_rl,763.32,23.45
+Sustainability,CO2 per trip (g),incident,fixed,463.89,17.74
+Sustainability,CO2 per trip (g),incident,actuated,428.54,25.13
+Sustainability,CO2 per trip (g),incident,junction_only,441.83,18.48
+Sustainability,CO2 per trip (g),incident,traffix_rules,446.34,28.73
+Sustainability,CO2 per trip (g),incident,traffix,441.35,21.68
+Sustainability,CO2 per trip (g),incident,traffix_predictive,416.73,18.61
+Sustainability,CO2 per trip (g),incident,traffix_rl,436.78,18.05
+Sustainability,CO2 per trip (g),emergency,fixed,379.64,2.39
+Sustainability,CO2 per trip (g),emergency,actuated,351.84,0.89
+Sustainability,CO2 per trip (g),emergency,junction_only,357.95,2.14
+Sustainability,CO2 per trip (g),emergency,traffix_rules,353.73,1.61
+Sustainability,CO2 per trip (g),emergency,traffix,351.1,1.8
+Sustainability,CO2 per trip (g),emergency,traffix_predictive,351.0,1.03
+Sustainability,CO2 per trip (g),emergency,traffix_rl,353.83,3.93
+Sustainability,CO2 per trip (g),rain,fixed,959.55,97.13
+Sustainability,CO2 per trip (g),rain,actuated,909.59,59.66
+Sustainability,CO2 per trip (g),rain,junction_only,912.78,87.56
+Sustainability,CO2 per trip (g),rain,traffix_rules,939.93,84.74
+Sustainability,CO2 per trip (g),rain,traffix,904.23,75.85
+Sustainability,CO2 per trip (g),rain,traffix_predictive,958.41,92.18
+Sustainability,CO2 per trip (g),rain,traffix_rl,953.79,66.78
+Sustainability,CO2 per trip (g),bus_disruption,fixed,483.71,35.52
+Sustainability,CO2 per trip (g),bus_disruption,actuated,445.38,13.64
+Sustainability,CO2 per trip (g),bus_disruption,junction_only,464.0,31.34
+Sustainability,CO2 per trip (g),bus_disruption,traffix_rules,458.36,20.74
+Sustainability,CO2 per trip (g),bus_disruption,traffix,452.93,24.48
+Sustainability,CO2 per trip (g),bus_disruption,traffix_predictive,441.23,29.0
+Sustainability,CO2 per trip (g),bus_disruption,traffix_rl,461.18,28.55
+Sustainability,CO2 per trip (g),rush_transition,fixed,659.57,8.37
+Sustainability,CO2 per trip (g),rush_transition,actuated,496.39,17.09
+Sustainability,CO2 per trip (g),rush_transition,junction_only,556.37,80.94
+Sustainability,CO2 per trip (g),rush_transition,traffix_rules,508.29,41.31
+Sustainability,CO2 per trip (g),rush_transition,traffix,496.27,18.65
+Sustainability,CO2 per trip (g),rush_transition,traffix_predictive,517.41,45.11
+Sustainability,CO2 per trip (g),rush_transition,traffix_rl,526.31,40.69
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,fixed,616.79,56.77
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,actuated,603.58,25.95
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,junction_only,604.82,48.19
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix_rules,584.47,41.42
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix,585.51,53.54
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix_predictive,626.26,73.66
+Sustainability,CO2 per trip (g),ramadan_pre_iftar,traffix_rl,592.44,41.54
+Sustainability,CO2 per trip (g),pre_eid_shopping,fixed,410.32,5.95
+Sustainability,CO2 per trip (g),pre_eid_shopping,actuated,366.81,1.82
+Sustainability,CO2 per trip (g),pre_eid_shopping,junction_only,375.91,5.07
+Sustainability,CO2 per trip (g),pre_eid_shopping,traffix_rules,369.81,5.48
+Sustainability,CO2 per trip (g),pre_eid_shopping,traffix,359.2,4.6
+Sustainability,CO2 per trip (g),pre_eid_shopping,traffix_predictive,365.17,4.35
+Sustainability,CO2 per trip (g),pre_eid_shopping,traffix_rl,379.78,3.86
+Sustainability,CO2 per trip (g),combined,fixed,566.72,93.25
+Sustainability,CO2 per trip (g),combined,actuated,501.37,62.25
+Sustainability,CO2 per trip (g),combined,junction_only,500.69,76.01
+Sustainability,CO2 per trip (g),combined,traffix_rules,569.35,107.74
+Sustainability,CO2 per trip (g),combined,traffix,556.02,78.85
+Sustainability,CO2 per trip (g),combined,traffix_predictive,549.07,52.92
+Sustainability,CO2 per trip (g),combined,traffix_rl,602.9,107.12

@@ -78,7 +78,8 @@ class IncidentDetectionAgent(Agent):
             else:
                 prob, hit, need = None, r.isolated_stops >= 1, persist
             c = self.counter.get(lane, 0)
-            c = self.counter[lane] = c + 1 if hit else max(0, c - 1)
+            # capped: otherwise a 15-minute blockage would need 15 quiet minutes to clear
+            c = self.counter[lane] = min(c + 1, 2 * need) if hit else max(0, c - 1)
             conf = prob if prob is not None else min(0.95, 0.5 + c / (4 * persist))
             edge = edge_of(lane)
             if c >= need and lane not in self.reported:

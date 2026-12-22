@@ -21,6 +21,7 @@ which reads from the supermaster's live run; it never reaches the masters or SUM
 """
 import json
 import os
+import threading
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -37,6 +38,7 @@ app = FastAPI(title="TraffiX API")
 SETTINGS = {"gui": False}       # set by scripts/run_live.py --gui
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 RUN = {"live": None}
+RUN_LOCK = threading.Lock()     # two quick clicks on Start must not start two simulations
 
 
 class Question(BaseModel):
@@ -76,17 +78,21 @@ def start(scenario: str = "morning_peak", speed: float = 4.0, seed: int = 1, con
         raise HTTPException(404, f"Unknown scenario {scenario}")
     if controller not in LIVE_CONTROLLERS:
         raise HTTPException(404, f"Unknown controller {controller}")
-    if RUN["live"]:
-        RUN["live"].stop()
-    RUN["live"] = LiveRun(scenario, seed, speed, controller, gui=SETTINGS["gui"])
-    RUN["live"].start()
+    if not 0 < speed <= 100:
+        raise HTTPException(422, "speed must be between 0 and 100")
+    with RUN_LOCK:
+        if RUN["live"] and not RUN["live"].stop():
+            raise HTTPException(503, "The previous simulation is still closing; try again in a moment.")
+        RUN["live"] = LiveRun(scenario, seed, speed, controller, gui=SETTINGS["gui"])
+        RUN["live"].start()
     return {"started": scenario, "speed": speed, "controller": controller}
 
 
 @app.post("/api/stop")
 def stop():
-    if RUN["live"]:
-        RUN["live"].stop()
+    with RUN_LOCK:
+        if RUN["live"]:
+            RUN["live"].stop()
     return {"stopped": True}
 
 

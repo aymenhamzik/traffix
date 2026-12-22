@@ -1,2 +1,0 @@
-Warning: Not using public transport line 'L2_north' for routing persons. It has less than two usable stops.
-Warning: Person 'ped320' is jammed on edge ':F4_c2', time=2080.00.

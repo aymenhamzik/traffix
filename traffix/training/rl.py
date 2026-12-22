@@ -18,10 +18,10 @@ import random
 
 import joblib
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingRegressor
 
 from ..agents.junction import rl_light
 from ..core import config
+from .algorithms import fit_model, make_model
 from ..demand.generator import DemandGenerator
 from ..evaluation.runner import run_one
 from .datagen import ROUTES, TRAINING_SCENARIOS
@@ -54,7 +54,8 @@ def fit(data):
     target = R.copy()
     q = None
     for _ in range(K_ITER):
-        q = HistGradientBoostingRegressor(max_iter=150, learning_rate=0.1, random_state=0).fit(X, target)
+        q, algo = make_model("rl_q", "reg", max_iter=150)
+        q = fit_model(q, algo, X, target, "reg")
         nxt = np.column_stack([q.predict(np.hstack([S2, np.full((len(S2), 1), float(a))]))
                                for a in range(rl_light.N_ACTIONS)])
         target = R + GAMMA * nxt.max(axis=1)
@@ -83,7 +84,8 @@ def train(rounds=3, seeds=(1,)):
                     "wait_car_plus_ped_s": round(teacher, 2)})
     meta = config.path(config.agents()["models_dir"], "metrics.json")
     m = json.load(open(meta)) if os.path.exists(meta) else {}
-    m["rl_traffic_light"] = {"method": "Fitted Q-Iteration, HistGradientBoosting", "gamma": GAMMA,
+    from .algorithms import algorithm_for
+    m["rl_traffic_light"] = {"method": f"Fitted Q-Iteration, {algorithm_for('rl_q')}", "gamma": GAMMA,
                              "rounds": history}
     json.dump(m, open(meta, "w"), indent=1)
     return history

@@ -9,6 +9,10 @@ Never learned. No master, directive or emergency request can get around them.
   3. Stale data - a junction whose data A4 marks stale drops to a mode that
                   does not need that data: max-pressure -> actuated -> fixed.
   4. Minimum green and yellow time (yellow is applied by the executor).
+  5. Junction clear - a new green never starts while vehicles of another movement
+                  are still inside the junction (up to MAX_JUNCTION_HOLD, then it is
+                  logged). Otherwise they lock against the new traffic and all of
+                  them stand on the pedestrian crossings.
 """
 from ..core import config
 
@@ -44,6 +48,23 @@ class SafetyRules:
         r = self.sensors.lane(link.out_lane)
         ratio = r.vehicles * VEHICLE_SPACE / max(r.length, 1.0)
         return ratio < S["exit_full_ratio"], link.out_lane, ratio
+
+    # ---------------------------------------------------------------- 5. junction clear
+    def junction_clear(self, tls, target, elapsed, now):
+        """Called every second after yellow. Returns True when the new green may start.
+        Vehicles whose own movement is green in `target` may stay: they are free to go on."""
+        cap = S["max_junction_hold"]
+        if not cap:
+            return True
+        going = {(l.in_edge, l.out_edge) for l in self.models[tls].vehicle_links if target[l.index] in "Gg"}
+        left = [v for v, a, b, stopped in self.sensors.inside(tls)
+                if stopped >= S["junction_stuck_after"] and (a, b) not in going]
+        if left and elapsed < cap:
+            return False
+        if left:
+            self.log.log(now, "SafetyRules", "hold", "JUNCTION_HOLD_CAP_REACHED", tls=tls,
+                         vehicles_inside=left, held_seconds=elapsed)
+        return True
 
     # ---------------------------------------------------------------- 1. clearance
     def crossings_needing_clearance(self, tls, from_state, to_state):

@@ -22,7 +22,7 @@ class TransitPriorityAgent(Agent):
 
     def eta(self, v):
         if self.model is not None:
-            return float(self.model.predict([[v.distance, v.speed, v.lane_halting]])[0])
+            return max(0.0, float(self.model.predict([[v.distance, v.speed, v.lane_halting]])[0]))
         return v.distance / max(v.speed, 2.0)
 
     def step(self, now):
@@ -56,6 +56,6 @@ class TransitPriorityAgent(Agent):
                              "TRANSIT_REQUEST_LATE_BUS" if late else "BUS_NOT_LATE", tls=self.tls,
                              vehicle=v.id, line=v.line, gap_s=gap, scheduled_headway_s=self.headway)
             late, gap, _ = self.decided[v.id]
-            if late and self.eta(v) <= 30:
+            if late and (eta := self.eta(v)) <= 30:
                 self.send("TRANSIT", self.tls, now, subject=v.id, link_index=v.link_index,
-                          gap=round(gap or 0, 1), eta=round(self.eta(v), 1))
+                          gap=round(gap or 0, 1), eta=round(eta, 1))

@@ -8,7 +8,7 @@ Modes (chosen by the master from data health):
   fixed         needs no data (incoming data stale)
 
 Learned part: the max-pressure parameters (pedestrian weight, switching margin)
-are tuned by training/tune_traffic_light.py and saved in models/.
+are tuned by training/tune.py and saved in models/.
 Neighbour link: downstream queues come from the neighbouring master's status
 when it is fresh, otherwise from this junction's own sensors.
 """

@@ -61,3 +61,4 @@ class MessageBus:
 
     def prune(self, now):
         self._msgs = {k: m for k, m in self._msgs.items() if m.expiry >= now}
+        self.publications = {k: m for k, m in self.publications.items() if m.expiry >= now}

@@ -168,12 +168,20 @@ class LiveRun:
         self.alert_writer = AlertWriter(self)
         self.alert_writer.start()
         self.running = True
-        threading.Thread(target=self._run, daemon=True).start()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+        self.thread.start()
 
-    def stop(self):
+    def stop(self, timeout=30):
+        """Stop and wait until SUMO is closed: there is one SUMO per process, so a new run
+        must never start while the old one is still stepping. Returns False if it didn't stop."""
         self.running = False
         if hasattr(self, "alert_writer"):
             self.alert_writer.stop()
+        t = getattr(self, "thread", None)
+        if t is None:
+            return True
+        t.join(timeout)
+        return not t.is_alive()
 
     def _run(self):
         net = config.network_files()[0]
@@ -182,7 +190,8 @@ class LiveRun:
         gui_opts = ["--start", "--quit-on-end", "--delay", "0"] if self.gui else []
         traci.start([binary, "-n", net, "-r", self.routes] + gui_opts
                     + (["-a", stops] if os.path.exists(stops) else []) + [
-                     "--time-to-teleport", "300", "--ignore-route-errors", "true",
+                     "--time-to-teleport", "300",
+                     "--ignore-junction-blocker", str(config.simulation()["junction_standoff"]), "--ignore-route-errors", "true",
                      "--no-step-log", "true", "--no-warnings", "true", "--seed", str(self.seed)])
         models = load_models(net)
         start = datetime.strptime(self.meta["start"], "%Y-%m-%d %H:%M")

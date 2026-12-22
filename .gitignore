@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+.venv/
+.env
+
+# rebuilt by scripts/setup.py, scripts/train.py and the experiments
+data/generated/
+data/training/
+results/logs/
+results/tripinfo/

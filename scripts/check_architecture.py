@@ -47,6 +47,13 @@ for path in sorted((ROOT / "traffix").rglob("*.py")):
             and names(tree) & EXPLAINER_FORBIDDEN:
         fails.append(f"{rel} imports {sorted(names(tree) & EXPLAINER_FORBIDDEN)}")
 
+# Tool permissions: every agent may only use the tools declared for it (traffix/core/tools.py)
+sys.path.insert(0, str(ROOT))
+from traffix.core import tools as tool_registry  # noqa: E402
+tool_violations, tool_unused = tool_registry.check(str(ROOT))
+for module, extra in tool_violations:
+    fails.append(f"{module} uses tools not declared in traffix/core/tools.py: {extra}")
+
 if fails:
     print("ARCHITECTURE CHECK FAILED")
     for f in fails:
@@ -57,3 +64,7 @@ print("  - only the executor writes lights, and only masters call it")
 print("  - agents have no access to the simulation backend, executor or world")
 print("  - agents never see the calendar assumptions")
 print("  - the Synapse layer (explainer, alert writer, copilot) has no path to the simulation")
+print(f"  - every agent uses only its declared tools ({len(tool_registry.AGENT_TOOLS)} agents checked, "
+      f"see traffix/core/tools.py)")
+for module, tools in tool_unused:
+    print(f"    note: {module} declares tools it does not use: {tools}")

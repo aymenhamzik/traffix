@@ -4,7 +4,7 @@ Corridor coordination agent (network). Makes neighbouring junctions cooperate.
 When a master releases a platoon towards a neighbour, this agent tells the
 neighbour (CORRIDOR_BIAS directive) so its traffic light agent can favour that
 approach while the platoon arrives: a green wave built from live traffic.
-Learned: the platoon weight is tuned by training/tune_traffic_light.py.
+Learned: the platoon weight is tuned by training/tune.py.
 It also follows the demand forecast's dominant direction (inbound in the
 morning, outbound in the evening) and logs when it changes.
 """

@@ -4,6 +4,8 @@ safety:
   yellow: 3                    # s
   max_clearance_hold: 30       # s
   clearance_speed: 1.07        # m/s design walking speed
+  max_junction_hold: 4         # s all-red at most, waiting for stuck vehicles to leave the junction (0 = off; 10 cost cars more)
+  junction_stuck_after: 3      # s stopped inside the junction before a vehicle counts as stuck
   exit_full_ratio: 0.85
   stale_after: 10              # s
 
@@ -20,6 +22,7 @@ traffic_light:                 # max-pressure parameters (tuned by training)
 
 pedestrian:
   max_wait: 45                 # s, rule fallback: request a walk signal after this
+  service_gap: 30              # s between two switches forced by pedestrians at one junction
   heat_max_wait: 30            # during heat (weather directive)
 
 transit:
@@ -36,7 +39,7 @@ incident:
   min_confidence: 0.6
 
 weather:
-  rain_extra_yellow: 1         # s added to yellow in rain (directive)
+  rain_extra_yellow: 1         # s added to yellow in rain (directive). Safety choice: costs ~40% more car wait in `combined`
   rain_extra_clearance: 3      # s added to clearance in rain
 
 predictive:                    # MPC traffic light agent (tuned by training)
@@ -63,11 +66,17 @@ notification:
 
 models_dir: models
 
-model_algorithms:              # per learned agent, chosen from the model benchmark (python scripts/benchmark.py models)
-  default: hist_gb             # HistGradientBoosting: tied with the best on the other tasks
-  incident: lightgbm           # +13% F1 vs hist_gb, more stable across folds than xgboost
-  ambulance_eta: xgboost       # 11% lower error than hist_gb and 5x faster per prediction
-  # options: hist_gb, xgboost, lightgbm (missing library -> hist_gb, with a message)
+model_algorithms:              # per learned agent (python scripts/benchmark.py models compares them)
+  default: xgboost             # every model not listed below, incl. the demand forecast and the RL value model
+  # XGBoost would be overkill here (same accuracy with something far simpler):
+  rain_speed: linear           # one input, straight-line effect
+  sensor_health: decision_tree # two inputs, a few thresholds
+  # (notification is always a small decision tree: it reproduces our own yes/no rules)
+  # options: xgboost, linear, decision_tree, lightgbm, hist_gb
+rare_class_balance:            # yes/no XGBoost models: extra weight of rare "yes" examples
+  default: 0.5                 # 0 = none, 1 = fully balanced, 0.5 = square root of the imbalance
+  incident: 0                  # full balancing caused false alarms: F1 0.30 vs 0.52 on unseen scenarios
+model_device: cuda              # cuda = train XGBoost on an NVIDIA GPU (falls back to the CPU if unavailable)
 
 synapse:                       # language agents: set ANTHROPIC_API_KEY or GROQ_API_KEY (optional)
   provider: auto               # auto | anthropic | groq

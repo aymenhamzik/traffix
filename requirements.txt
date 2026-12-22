@@ -5,8 +5,7 @@ libsumo
 pyyaml
 hijridate
 scikit-learn==1.9.1
-xgboost
-lightgbm
+xgboost==3.4.1
 joblib
 numpy
 pandas

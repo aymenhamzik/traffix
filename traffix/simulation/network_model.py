@@ -8,6 +8,7 @@ For each junction we know:
   crossings         crossing edge -> {indices, crossed edges, length}
   green_phases      the distinct green states of the junction's signal plan
   conflicts[c]      vehicle indices whose green conflicts with crossing c
+  inside_lanes      lanes inside the junction, between the stop lines and the exits
 """
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -31,6 +32,7 @@ class TLSModel:
     green_phases: list               # state strings
     crossings: dict = field(default_factory=dict)
     conflicts: dict = field(default_factory=dict)
+    inside_lanes: list = field(default_factory=list)   # lanes inside the junction (vehicles only)
 
     @property
     def vehicle_links(self):
@@ -74,7 +76,13 @@ def load_models(net_file):
             if p.get("key") == "name":
                 names[j.get("id")] = p.get("value")
 
-    links_by_tls = {}
+    inside_by_junction = {}
+    for e in root.findall("edge"):
+        if e.get("function") == "internal":
+            inside_by_junction.setdefault(e.get("id")[1:].rsplit("_", 1)[0], []).extend(
+                l.get("id") for l in e.findall("lane"))
+
+    links_by_tls, junctions_by_tls = {}, {}
     for c in root.findall("connection"):
         tl = c.get("tl")
         if tl is None:
@@ -85,6 +93,8 @@ def load_models(net_file):
         link = Link(idx, f"{frm}_{c.get('fromLane')}", f"{to}_{c.get('toLane')}",
                     frm, to, is_cross)
         links_by_tls.setdefault(tl, {})[idx] = link
+        if c.get("via"):                       # ":B4_12_0" -> junction B4
+            junctions_by_tls.setdefault(tl, set()).add(c.get("via")[1:].rsplit("_", 2)[0])
 
     models = {}
     for tl in root.findall("tlLogic"):
@@ -120,5 +130,6 @@ def load_models(net_file):
         for cid, info in crossings.items():
             conflicts[cid] = [l.index for l in links if l and not l.is_crossing
                               and (l.in_edge in info["crossed"] or l.out_edge in info["crossed"])]
-        models[tid] = TLSModel(tid, names.get(tid, tid), links, greens, crossings, conflicts)
+        inside = sorted(l for j in junctions_by_tls.get(tid, ()) for l in inside_by_junction.get(j, []))
+        models[tid] = TLSModel(tid, names.get(tid, tid), links, greens, crossings, conflicts, inside)
     return models

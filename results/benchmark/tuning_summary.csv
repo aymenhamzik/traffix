@@ -1,0 +1,11 @@
+task,metric,best after tuning,best tuned score,used by agent,used rank,of,used: default,used: tuned,used: gain %
+incident,F1,xgboost,0.8993,xgboost,1.0,4,0.875,0.8993,2.8
+sensor_health,F1,hist_gb,0.9877,decision_tree,,4,,,
+pedestrian,F1,lightgbm,0.2076,xgboost,4.0,4,0.1631,0.192,17.8
+ambulance_eta,MAE,hist_gb,8.5923,xgboost,4.0,4,8.663,10.1372,-17.0
+bus_eta,MAE,xgboost,91.0868,xgboost,1.0,4,92.7571,91.0868,1.8
+bus_lateness,MAE,xgboost,31.7747,xgboost,1.0,4,34.7116,31.7747,8.5
+edge_travel_time,MAE,lightgbm,68.1555,xgboost,2.0,4,75.2008,70.1221,6.8
+arrivals,MAE,xgboost,1.8046,xgboost,1.0,4,1.9602,1.8046,7.9
+rain_speed,MAE,lightgbm,0.2415,linear,,4,,,
+demand_forecast,MAE 2026,hist_gb,0.0227,xgboost,3.0,3,0.022,0.0228,-3.8

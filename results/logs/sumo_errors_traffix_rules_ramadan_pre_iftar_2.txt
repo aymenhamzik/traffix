@@ -1,2 +1,0 @@
-Warning: Not using public transport line 'L2_north' for routing persons. It has less than two usable stops.
-Warning: Vehicle 'veh2994' performs emergency braking on lane ':F1_4_1' with decel=9.00, wished=4.50, severity=1.00, time=3423.00.

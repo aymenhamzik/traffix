@@ -133,6 +133,15 @@ class SensorLayer:
     def lane(self, lane):
         return self.readings[lane]
 
+    def inside(self, tls):
+        """Vehicles inside the junction (past the stop line, not out yet): [(id, from road, to road, seconds stopped)]."""
+        out = []
+        for lane in self.models[tls].inside_lanes:
+            for v in traci.lane.getLastStepVehicleIDs(lane):
+                route, i = traci.vehicle.getRoute(v), traci.vehicle.getRouteIndex(v)
+                out.append((v, route[i], route[min(i + 1, len(route) - 1)], traci.vehicle.getWaitingTime(v)))
+        return out
+
     def edge_travel_times(self):
         return {e: traci.edge.getTraveltime(e) for e in self.graph}
 

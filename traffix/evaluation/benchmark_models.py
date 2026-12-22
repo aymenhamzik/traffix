@@ -1,15 +1,16 @@
 """
-Model benchmark: is HistGradientBoosting the right algorithm for each learned agent?
+Model benchmark: is XGBoost the right algorithm for each learned agent, or is something simpler enough?
 
 For every learning task, several algorithms are trained on the SAME data with the same
-k-fold cross-validation (5 folds; 3 with --quick) and compared on:
+k-fold cross-validation (5 folds; 3 with --quick) and compared on the measures below. Folds never
+share a scenario (training/dataset.py), and rare classes are balanced for every algorithm.
   accuracy      F1 (classifiers) or MAE (regressors), mean +- std over folds
   train_s       training time per fold (seconds)
   predict_ms    time to predict ONE sample (what an agent pays every decision)
   size_kb       size of the saved model
 The demand forecast is tested on a different YEAR (train 2025, test 2026) and also during
 Ramadan 2026, against a "same date last year" baseline.
-XGBoost and LightGBM are optional: skipped (and reported) if not installed.
+LightGBM is optional: skipped (and reported) if not installed.
 
   python scripts/benchmark.py models [--quick]
 """
@@ -19,67 +20,41 @@ import pickle
 import random
 import time
 
-import joblib
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import (HistGradientBoostingClassifier, HistGradientBoostingRegressor,
-                              RandomForestClassifier, RandomForestRegressor)
-from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import f1_score, mean_absolute_error
-from sklearn.model_selection import KFold, StratifiedKFold
-from sklearn.neural_network import MLPClassifier, MLPRegressor
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 from ..core import config
-from ..training.algorithms import algorithm_for
+from ..agents.base import _fast
+from ..training import dataset
+from ..training.algorithms import algorithm_for, base_model, fit_model
+from ..training.train_models import TASKS
 
-DATA = config.path("data", "training")
 OUT = config.path("results", "benchmark")
-
-# task: (csv, kind, rule) ; rule = the hand-written fallback each agent would otherwise use
-TASKS = {
-    "incident": ("incident", "clf", lambda X: (X[:, 0] >= 1).astype(int)),
-    "sensor_health": ("sensor_health", "clf", lambda X: (X[:, 0] > 10).astype(int)),
-    "pedestrian": ("pedestrian", "clf", lambda X: (X[:, 1] > 45).astype(int)),
-    "ambulance_eta": ("ambulance_eta", "reg", lambda X: X[:, 0] / np.maximum(X[:, 1], 1.0)),
-    "bus_eta": ("bus_eta", "reg", lambda X: X[:, 0] / np.maximum(X[:, 1], 2.0)),
-    "bus_lateness": ("bus_lateness", "reg", lambda X: X[:, 0]),
-    "edge_travel_time": ("edge_travel_time", "reg", lambda X: X[:, 3] / np.maximum(X[:, 2], 1.0)),
-    "arrivals": ("arrivals", "reg", lambda X: X[:, 4]),
-    "rain_speed": ("rain_speed", "reg", lambda X: 1 - 0.2 * X[:, 0]),
-}
 
 
 def algorithms(kind):
-    """name -> factory. Optional libraries are skipped when missing."""
-    algos = {}
-    if kind == "clf":
-        algos["linear"] = lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, class_weight="balanced"))
-        algos["random_forest"] = lambda: RandomForestClassifier(n_estimators=150, max_depth=16, n_jobs=-1,
-                                                                class_weight="balanced", random_state=0)
-        algos["hist_gb"] = lambda: HistGradientBoostingClassifier(max_iter=200, class_weight="balanced", random_state=0)
-        algos["mlp"] = lambda: make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, early_stopping=True,
-                                                                             random_state=0))
-    else:
-        algos["linear"] = lambda: make_pipeline(StandardScaler(), Ridge())
-        algos["random_forest"] = lambda: RandomForestRegressor(n_estimators=150, max_depth=16, n_jobs=-1, random_state=0)
-        algos["hist_gb"] = lambda: HistGradientBoostingRegressor(max_iter=200, random_state=0)
-        algos["mlp"] = lambda: make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(64, 32), max_iter=300, early_stopping=True,
-                                                                           random_state=0))
+    """name -> factory. Settings come from training/algorithms.py, so the benchmark tests what the
+    agents run. Optional libraries are None when missing."""
+    from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+    from sklearn.neural_network import MLPClassifier, MLPRegressor
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    clf = kind == "clf"
+    forest = {"n_estimators": 150, "max_depth": 16, "n_jobs": -1, "random_state": 0}
+    net = {"hidden_layer_sizes": (64, 32), "max_iter": 300, "early_stopping": True, "random_state": 0}
+    algos = {
+        "linear": lambda: base_model("linear", kind),
+        "decision_tree": lambda: base_model("decision_tree", kind),
+        "random_forest": lambda: (RandomForestClassifier(class_weight="balanced", **forest) if clf
+                                  else RandomForestRegressor(**forest)),
+        "hist_gb": lambda: base_model("hist_gb", kind),
+        "mlp": lambda: make_pipeline(StandardScaler(), (MLPClassifier if clf else MLPRegressor)(**net)),
+        "xgboost": lambda: base_model("xgboost", kind),
+        "lightgbm": lambda: base_model("lightgbm", kind),
+    }
     try:
-        import xgboost as xgb
-        algos["xgboost"] = (lambda: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1, n_jobs=-1,
-                                                     random_state=0, verbosity=0)) if kind == "clf" else \
-                           (lambda: xgb.XGBRegressor(n_estimators=200, max_depth=6, learning_rate=0.1, n_jobs=-1,
-                                                    random_state=0, verbosity=0))
-    except ImportError:
-        algos["xgboost"] = None
-    try:
-        import lightgbm as lgb
-        algos["lightgbm"] = (lambda: lgb.LGBMClassifier(n_estimators=200, class_weight="balanced", random_state=0,
-                                                       verbose=-1)) if kind == "clf" else \
-                            (lambda: lgb.LGBMRegressor(n_estimators=200, random_state=0, verbose=-1))
+        import lightgbm  # noqa: F401
     except ImportError:
         algos["lightgbm"] = None
     return algos
@@ -92,6 +67,7 @@ def _size_kb(model):
 
 
 def _predict_ms(model, X):
+    model = _fast(model)                             # how the agents load it
     rows = X[np.random.default_rng(0).integers(0, len(X), 100)]
     t = time.perf_counter()
     for r in rows:
@@ -99,30 +75,25 @@ def _predict_ms(model, X):
     return round((time.perf_counter() - t) / len(rows) * 1000, 3)
 
 
-def load_task(csv, kind, max_rows):
-    p = os.path.join(DATA, f"{csv}.csv")
-    if not os.path.exists(p):
-        return None, None
-    df = pd.read_csv(p).dropna()
-    if kind == "clf":
-        pos, neg = df[df.label == 1], df[df.label == 0]
-        keep_neg = max(0, max_rows - len(pos))
-        df = pd.concat([pos.sample(min(len(pos), max_rows // 2), random_state=0),
-                        neg.sample(min(len(neg), keep_neg), random_state=0)])
-        return df.drop(columns="label").values.astype(float), df["label"].values.astype(int)
-    df = df.sample(min(len(df), max_rows), random_state=0)
-    return df.iloc[:, :-1].values.astype(float), df.iloc[:, -1].values.astype(float)
+def load_task(task, max_rows):
+    """(X, y, scenario of each row) or None."""
+    table = dataset.load(task)
+    if table is None:
+        return None
+    X, y, groups = table
+    return dataset.subsample(X.values.astype(float), y, groups, TASKS[task][0], max_rows)
 
 
-def benchmark_task(name, csv, kind, rule, folds, max_rows):
-    X, y = load_task(csv, kind, max_rows)
-    if X is None or len(X) < 30 or (kind == "clf" and len(set(y)) < 2):
+def benchmark_task(name, kind, rule, n_folds, max_rows):
+    data = load_task(name, max_rows)
+    splits = dataset.folds(*data, kind, n_folds) if data is not None and len(data[0]) >= 30 else []
+    if not splits:
         return [{"task": name, "algorithm": "-", "note": "no training data: run python scripts/train.py first"}]
-    split = (StratifiedKFold if kind == "clf" else KFold)(n_splits=folds, shuffle=True, random_state=0)
+    X, y, _ = data
     rows = []
     # the rule needs no training
     scores = []
-    for _, te in split.split(X, y):
+    for _, te in splits:
         p = rule(X[te])
         scores.append(f1_score(y[te], p) if kind == "clf" else mean_absolute_error(y[te], p))
     rows.append({"task": name, "algorithm": "rule (fallback)", "metric": "F1" if kind == "clf" else "MAE",
@@ -134,10 +105,10 @@ def benchmark_task(name, csv, kind, rule, folds, max_rows):
             continue
         scores, times = [], []
         model = None
-        for tr, te in split.split(X, y):
+        for tr, te in splits:
             model = factory()
             t = time.perf_counter()
-            model.fit(X[tr], y[tr])
+            fit_model(model, algo, X[tr], y[tr], kind, name)
             times.append(time.perf_counter() - t)
             p = model.predict(X[te])
             scores.append(f1_score(y[te], p) if kind == "clf" else mean_absolute_error(y[te], p))
@@ -171,7 +142,7 @@ def benchmark_forecast():
             continue
         model = factory()
         t = time.perf_counter()
-        model.fit(Xtr, ytr)
+        fit_model(model, algo, Xtr, ytr, "reg")
         tr = time.perf_counter() - t
         p = model.predict(Xte)
         rows.append({"task": "demand_forecast", "algorithm": algo, "metric": "MAE 2026",
@@ -183,12 +154,9 @@ def benchmark_forecast():
     return rows
 
 
-FIXED = {"demand_forecast": "hist_gb"}       # always trained with HistGradientBoosting (train_forecast)
-
-
 def used_by_agent(task):
     """The algorithm the agent actually uses, from config/agents.yaml > model_algorithms."""
-    return FIXED.get(task) or algorithm_for(task)
+    return algorithm_for(task)
 
 
 def _plain(name):
@@ -241,14 +209,17 @@ def chart(df, path):
     fig.savefig(path, dpi=120)
 
 
-def run(quick=False):
+def run(quick=False, tasks=None):
     os.makedirs(OUT, exist_ok=True)
     folds, max_rows = (3, 20000) if quick else (5, 60000)
     print(f"Model benchmark: {folds}-fold cross-validation, up to {max_rows} rows per task")
     rows = []
-    for name, (csv, kind, rule) in TASKS.items():
-        rows += benchmark_task(name, csv, kind, rule, folds, max_rows)
-    rows += benchmark_forecast()
+    for name, (kind, rule) in TASKS.items():
+        if tasks and name not in tasks:
+            continue
+        rows += benchmark_task(name, kind, rule, folds, max_rows)
+    if not tasks or "demand_forecast" in tasks:
+        rows += benchmark_forecast()
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(OUT, "models.csv"), index=False)
     summary = best_of(df)

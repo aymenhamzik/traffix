@@ -1,0 +1,137 @@
+{
+ "demand_forecast": {
+  "algorithm": "xgboost",
+  "test_year": 2026,
+  "mae_level": 0.023,
+  "mae_level_naive_same_date": 0.044,
+  "mae_level_ramadan": 0.027,
+  "mae_level_ramadan_naive": 0.103,
+  "mae_inbound_share": 0.024
+ },
+ "incident": {
+  "algorithm": "xgboost",
+  "rows": 236728,
+  "scenarios": 14,
+  "positives": 2358,
+  "validation": "5-fold, whole scenarios held out",
+  "precision": 0.837,
+  "recall": 0.369,
+  "f1": 0.512,
+  "rule_f1": 0.083
+ },
+ "sensor_health": {
+  "algorithm": "decision_tree",
+  "rows": 60000,
+  "scenarios": 14,
+  "positives": 4554,
+  "validation": "5-fold, whole scenarios held out",
+  "precision": 1.0,
+  "recall": 0.984,
+  "f1": 0.992,
+  "rule_f1": 0.975
+ },
+ "pedestrian": {
+  "algorithm": "xgboost",
+  "rows": 27114,
+  "scenarios": 14,
+  "positives": 366,
+  "validation": "5-fold, whole scenarios held out",
+  "precision": 0.038,
+  "recall": 0.178,
+  "f1": 0.062,
+  "rule_f1": 0.0
+ },
+ "ambulance_eta": {
+  "algorithm": "xgboost",
+  "rows": 2593,
+  "scenarios": 6,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 36.81,
+  "rule_mae": 36.06
+ },
+ "bus_eta": {
+  "algorithm": "xgboost",
+  "rows": 96451,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 23.04,
+  "rule_mae": 44.63
+ },
+ "bus_lateness": {
+  "algorithm": "xgboost",
+  "rows": 2015,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 36.86,
+  "rule_mae": 88.7
+ },
+ "edge_travel_time": {
+  "algorithm": "xgboost",
+  "rows": 108900,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 12.35,
+  "rule_mae": 31.11
+ },
+ "arrivals": {
+  "algorithm": "xgboost",
+  "rows": 158730,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 1.59,
+  "rule_mae": 1.89
+ },
+ "rain_speed": {
+  "algorithm": "linear",
+  "rows": 2141,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 0.11,
+  "rule_mae": 0.34
+ },
+ "notification": {
+  "rows": 105,
+  "training_accuracy": 1.0,
+  "note": "labels are our own rules; the model reproduces them"
+ },
+ "rl_traffic_light": {
+  "method": "Fitted Q-Iteration, xgboost",
+  "gamma": 0.9,
+  "rounds": [
+   {
+    "round": 1,
+    "behaviour": "max-pressure + exploration",
+    "wait_car_plus_ped_s": 120.29,
+    "transitions": 28342
+   },
+   {
+    "round": 2,
+    "behaviour": "learned policy + exploration",
+    "wait_car_plus_ped_s": 110.57,
+    "transitions": 56635
+   },
+   {
+    "round": 3,
+    "behaviour": "learned policy + exploration",
+    "wait_car_plus_ped_s": 112.59,
+    "transitions": 85152
+   },
+   {
+    "round": "final",
+    "behaviour": "learned policy, no exploration",
+    "wait_car_plus_ped_s": 122.41
+   },
+   {
+    "round": "reference",
+    "behaviour": "max-pressure alone (traffix)",
+    "wait_car_plus_ped_s": 122.81
+   }
+  ]
+ },
+ "_versions": {
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "numpy": "2.5.3",
+  "python": "3.14.7"
+ }
+}

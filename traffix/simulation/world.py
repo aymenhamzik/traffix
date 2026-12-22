@@ -9,7 +9,7 @@ They change the simulated world and the weather feed, never a traffic light.
 from .backend import traci
 
 STALL_ID = "incident_stall"
-VEHICLE_TYPES = ("car", "moto", "bus", "ambulance")
+VEHICLE_TYPES = ("car", "moto", "bus", "ambulance", "police", "fire_truck")
 
 
 class World:

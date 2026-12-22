@@ -56,6 +56,7 @@ def run_one(controller, scenario, seed, gui=False, route_dir=GEN, hooks=None, sa
     traci.start([binary, "-n", net, "-r", base + ".rou.xml", "--tripinfo-output", tripinfo]
                 + (["-a", stops] if os.path.exists(stops) else []) + [
                  "--device.emissions.probability", "1", "--time-to-teleport", "300",
+                 "--ignore-junction-blocker", str(config.simulation()["junction_standoff"]),
                  "--ignore-route-errors", "true", "--seed", str(seed),
                  "--no-step-log", "true", "--no-warnings", "true",
                  "--error-log", os.path.join(OUT, "logs", f"sumo_errors_{tag}.txt")]

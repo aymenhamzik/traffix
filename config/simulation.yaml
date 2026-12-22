@@ -3,6 +3,8 @@ network: tunis_centre            # or tunis_osm after scripts/import_osm.py
 bus_stop_dwell: 20               # s a bus waits at each stop
 bus_lanes: []                    # roads whose right lane is bus-only, e.g. [B1_B2, B2_B3, B3_B4, B4_B3, B3_B2, B2_B1]
                                  # (changes the network: rerun scripts/build_network.py, setup and experiments)
+junction_standoff: 15            # s after which drivers stop waiting for a vehicle standing still inside a junction. Without it,
+                                 # two SUMO cars can wait for each other for 300 s, on the pedestrian crossings. Same for every controller
 step_length: 1                   # seconds per simulation step
 supermaster_every: 5             # seconds between supermaster decisions
 max_extra_time: 1800             # stop this long after demand ends; vehicles left = unfinished

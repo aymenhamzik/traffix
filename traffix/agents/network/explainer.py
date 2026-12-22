@@ -159,15 +159,23 @@ def _template(question, selected, narrator, lang="en"):
 
 AGENT_SYSTEM = """You are Synapse, the explainer of a SIMULATED traffic control system for central Tunis.
 Answer the question in {language}, in at most 6 sentences, using ONLY what the tools return.
-Cite every factual claim with its log entry id like [#412]. Use search_log to find decisions
-(try vehicle names like ambulance0, junction ids like B3, or topics like bus, crossing, incident, rain);
-get_live_state for the current situation; get_results for experiment results.
-Never guess a cause the log does not state. If the tools do not answer the question, reply exactly:
+Cite every factual claim with its log entry id in square brackets, exactly like [#412].
+Tools: topic_summary(topic) for general questions about buses, emergency, pedestrian, incident, weather
+(rain), sensor or signals: it gives the rule and what happened, with ids; search_log(query) for specific
+decisions (vehicle ids like ambulance0, fire0, bus_L1_east_3, junction ids like B3, or words like rain,
+crossing, late, denied); list_vehicles() to see which vehicles exist; get_live_state; get_results.
+Before abstaining, try at least TWO different tool calls (for example topic_summary, then search_log with
+another word). Do not generalise from a single entry. Never guess a cause the log does not state.
+If the tools really do not answer the question, reply exactly:
 ABSTAIN: <one sentence saying what is missing, in {language}>."""
 
 TOOLS = [
     {"name": "search_log", "description": "Search the decision log. Returns matching entries as plain sentences with their ids.",
      "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "topic_summary", "description": "Rule and run summary (with log ids) for a topic: bus, emergency, pedestrian, incident, weather, sensor or signals.",
+     "input_schema": {"type": "object", "properties": {"topic": {"type": "string"}}, "required": ["topic"]}},
+    {"name": "list_vehicles", "description": "Emergency vehicles and buses that appear in the log.",
+     "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_live_state", "description": "Current simulation state: clock, junction modes and queues, incidents, congestion, weather.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_results", "description": "Experiment results (mean over seeds) for a persona measure, by scenario and controller.",
@@ -177,8 +185,8 @@ TOOLS = [
 
 
 def explain(entries, question, engine="auto", model=None, narrator=None, lang="en", tools=None):
-    """tools: optional {"get_live_state": fn, "get_results": fn(measure)} for the tool-using agent."""
-    """Returns {"answer", "citations", "abstained", "engine"}."""
+    """Returns {"answer", "citations", "abstained", "engine"}.
+    tools: optional {"get_live_state": fn, "get_results": fn(measure)} for the tool-using agent."""
     narrator = narrator or Narrator()
     if lang not in LANG_NAMES:
         lang = "en"
@@ -227,6 +235,14 @@ class ExplainerAgent:
         return explain(self.entries, question, engine, narrator=self.narrator, lang=lang, tools=tools)
 
 
+CITE = re.compile(r"[\[【\(（]\s*#\s*(\d+)\s*[\]】\)）]")
+
+
+def normalise_citations(text):
+    """Models cite in different styles ([#12], 【#12】, (#12)): rewrite them all as [#12]."""
+    return CITE.sub(lambda m: f"[#{m.group(1)}]", text or "")
+
+
 def _agent(entries, question, narrator, lang, tools, model=None):
     """Tool-using Claude agent: it decides what to look up, then answers with checked citations."""
     import os
@@ -234,10 +250,23 @@ def _agent(entries, question, narrator, lang, tools, model=None):
     model = model or os.environ.get("SYNAPSE_MODEL") or "explainer"
 
     def search_log(query):
-        found, why = select_entries(entries, query, limit=15)
+        found, why = select_entries(entries, normalise(query), limit=15)    # French/Arabic terms too
         return {"entries": [{"id": e["id"], "text": narrator.describe(e, lang)} for e in found]} if found else {"none": why}
 
-    handlers = {"search_log": search_log,
+    def topic_summary(topic):
+        """The rule behind a topic and what happened in this run, with citations (same as the templates)."""
+        name = topic_answers.topic_of(normalise(topic)) or topic.lower()
+        if name not in topic_answers.TOPICS:
+            return {"error": f"unknown topic; use one of {list(topic_answers.TOPICS)}"}
+        return {"topic": name, "rule": topic_answers.WHY[name]["en"],
+                "facts": topic_answers.facts(name, entries, narrator, "en")}
+
+    def list_vehicles():
+        vs = sorted({e["details"]["vehicle"] for e in entries if e["details"].get("vehicle")})
+        return {"emergency_vehicles": [v for v in vs if v.startswith(("ambulance", "police", "fire"))],
+                "buses": [v for v in vs if v.startswith("bus_")][:40]}
+
+    handlers = {"search_log": search_log, "topic_summary": topic_summary, "list_vehicles": list_vehicles,
                 "get_live_state": tools.get("get_live_state", lambda: {"error": "no live run"}),
                 "get_results": tools.get("get_results", lambda measure="": {"error": "no results"})}
     try:
@@ -245,11 +274,12 @@ def _agent(entries, question, narrator, lang, tools, model=None):
                                          tools=TOOLS, handlers=handlers, max_tokens=900)
     except Exception as e:                       # API problem: fall back to templates, and say so
         print(f"[Synapse] language model failed, template answer instead: {e}", flush=True)
-        out = explain(entries, original if "original" in dir() else question, engine="template",
+        out = explain(entries, question, engine="template",
                       narrator=narrator, lang=lang)
         out["engine"] = "template (LLM unavailable)"
         out["llm_error"] = str(e)[:300]
         return out
+    answer = normalise_citations(answer)
     if not answer or answer.startswith("ABSTAIN"):
         return {"answer": answer or "ABSTAIN", "citations": [], "abstained": True, "engine": "llm-agent",
                 "tool_calls": calls}

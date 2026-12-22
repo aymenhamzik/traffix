@@ -2,7 +2,8 @@
 Generates labelled training data by running simulations on TRAINING dates
 (2025), separate from the 2026 test scenarios. One batch feeds every model.
 
-Writes CSV files to data/training/:
+Writes CSV files to data/training/ (first column `run` = scenario and seed, used to test models
+on whole simulations they have never seen):
   incident.csv        lane snapshots, label = lane blocked by the hidden incident
   sensor_health.csv   detector timing features, label = detector frozen by the hidden fault
   ambulance_eta.csv   approach snapshots, label = seconds until passing the junction
@@ -16,6 +17,7 @@ Writes CSV files to data/training/:
 import csv
 import os
 from collections import defaultdict
+from multiprocessing import Pool
 
 from ..core import config
 from ..demand.generator import DemandGenerator
@@ -34,6 +36,24 @@ TRAINING_SCENARIOS = {
                                  "sensor_fault": {"tls": "F3", "at": 1300, "duration": 300}}},
     "tr_incident_b": {"start": "2025-09-16 08:00", "duration": 1800,
                       "events": {"incident": {"edge": "F1_F3", "lane": 2, "at": 400, "duration": 900}}},
+    # more places, hours and emergency vehicles, so the models can't memorise one street
+    # (never B3_B4 or a fault at B3: those belong to the 2026 test scenarios)
+    "tr_incident_c": {"start": "2025-10-28 17:00", "duration": 1800,
+                      "events": {"incident": {"edge": "F3_F1", "lane": 1, "at": 300, "duration": 900},
+                                 "sensor_fault": {"tls": "B1", "at": 1200, "duration": 300},
+                                 "ambulances": {"count": 4}}},
+    "tr_incident_d": {"start": "2025-11-04 08:00", "duration": 1800,
+                      "events": {"incident": {"edge": "B3_F3", "lane": 1, "at": 500, "duration": 700},
+                                 "sensor_fault": {"tls": "F4", "at": 300, "duration": 200},
+                                 "ambulances": {"count": 3}, "police": {"count": 2}}},
+    "tr_incident_e": {"start": "2025-12-02 08:00", "duration": 1800,
+                      "events": {"incident": {"edge": "F4_F3", "lane": 2, "at": 200, "duration": 900},
+                                 "sensor_fault": {"tls": "B4", "at": 900, "duration": 400},
+                                 "ambulances": {"count": 4}}},
+    "tr_incident_f": {"start": "2025-10-08 12:00", "duration": 1800,
+                      "events": {"incident": {"edge": "B2_B1", "lane": 1, "at": 400, "duration": 900},
+                                 "sensor_fault": {"tls": "F1", "at": 1000, "duration": 300},
+                                 "ambulances": {"count": 3}, "fire_trucks": {"count": 2}}},
     "tr_emergency": {"start": "2025-10-15 11:00", "duration": 1800, "events": {"ambulances": {"count": 6}}},
     "tr_rain": {"start": "2025-11-12 08:00", "duration": 1800,
                 "events": {"rain": {"at": 300, "intensity": 0.4, "heavy_at": 1000, "heavy_intensity": 1.0}}},
@@ -160,22 +180,33 @@ HEADERS = {
 }
 
 
-def generate(seeds=(1, 2)):
+def _simulate(job):
+    name, seed, events = job
+    rec = Recorder(events)
+    run_one("traffix_rules", name, seed, route_dir=ROUTES, hooks=[rec], save_log=False)
+    return name, seed, dict(rec.finish())
+
+
+def generate(seeds=(1, 2), workers=None):
+    """Same result whatever the number of workers (default: config/simulation.yaml > workers)."""
     os.makedirs(DATA, exist_ok=True)
     gen = DemandGenerator(config.network_files()[0])
+    jobs = [(name, seed, gen.build(name, scen, seed, ROUTES)[1]["events"])
+            for name, scen in TRAINING_SCENARIOS.items() for seed in seeds]
+    workers = workers or config.simulation()["workers"]
     all_rows = defaultdict(list)
-    for name, scen in TRAINING_SCENARIOS.items():
-        for seed in seeds:
-            _, meta = gen.build(name, scen, seed, ROUTES)
-            rec = Recorder(meta["events"])
-            run_one("traffix_rules", name, seed, route_dir=ROUTES, hooks=[rec], save_log=False)
-            rows = rec.finish()
+    pool = Pool(workers) if workers > 1 else None
+    try:
+        for name, seed, rows in (pool.imap(_simulate, jobs) if pool else map(_simulate, jobs)):
             for k, v in rows.items():
-                all_rows[k] += v
+                all_rows[k] += [[f"{name}_seed{seed}"] + r for r in v]
             print(f"  {name} seed {seed}: " + ", ".join(f"{k} {len(v)}" for k, v in rows.items()), flush=True)
-    for k, header in HEADERS.items():
+    finally:
+        if pool:
+            pool.terminate()
+    for k, header in HEADERS.items():                  # written at the end: a crash keeps the old tables
         with open(os.path.join(DATA, f"{k}.csv"), "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(header)
+            w.writerow(["run"] + header)
             w.writerows(all_rows.get(k, []))
     return {k: len(v) for k, v in all_rows.items()}

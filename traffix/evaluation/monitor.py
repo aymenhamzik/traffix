@@ -65,12 +65,12 @@ class Monitor:
                 route = traci.vehicle.getRoute(v)
                 self.buses[v] = route[len(route) // 2]
                 self.bus_line[v] = traci.vehicle.getLine(v)
+        for v in traci.simulation.getArrivedIDList():      # first: SUMO no longer knows these
+            self.buses.pop(v, None)
         for v in list(self.buses):
             if traci.vehicle.getRoadID(v) == self.buses[v]:
                 self.bus_passes[self.bus_line[v]].append(now)
                 del self.buses[v]
-        for v in traci.simulation.getArrivedIDList():
-            self.buses.pop(v, None)
 
     def results(self, tripinfo_file, expected_vehicles):
         root = ET.parse(tripinfo_file).getroot()

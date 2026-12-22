@@ -43,6 +43,7 @@ class Master:
         self.logged, self.preempt, self.recovery = set(), None, None
         self.queue_before, self.transit_hold = 0, None
         self.min_green = config.agents()["safety"]["min_green"]
+        self.ped_gap, self.ped_switch = config.agents()["pedestrian"]["service_gap"], float("-inf")
 
     # ------------------------------------------------------------ helpers
     def signal_status(self):
@@ -174,7 +175,13 @@ class Master:
 
     # ------------------------------------------------------------ pedestrians
     def _pedestrians(self, now, st):
-        for req in self.bus.inbox(self.tls, now, "PED_SERVICE"):
+        """Longest wait first, and at most one forced switch every service_gap seconds. Without the gap,
+        people who cannot cross (cars queued on the crossing) keep asking, and the light flips between
+        walk phases at minimum green until the whole junction jams."""
+        if now - self.ped_switch < self.ped_gap:
+            return False
+        for req in sorted(self.bus.inbox(self.tls, now, "PED_SERVICE"),
+                          key=lambda r: -r.details.get("wait", 0)):
             if self.m.crossing_green(st["green"], req.subject):
                 continue
             if st["time_in_green"] < self.min_green:
@@ -183,6 +190,7 @@ class Master:
             options = [p for p in self.m.green_phases if self.m.crossing_green(p, req.subject)]
             target = max(options, key=self.light_agent.pressure)
             if self._switch(now, target):
+                self.ped_switch = now
                 self._once(now, "grant", "PED_SERVICE_GRANTED", (req.subject, req.id), crossing=req.subject,
                            waited_s=req.details.get("wait"), people=req.details.get("people"))
                 return True

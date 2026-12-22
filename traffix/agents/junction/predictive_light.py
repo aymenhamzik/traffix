@@ -27,8 +27,6 @@ from .observation import arrival_features, phase_lanes
 from .traffic_light import TrafficLightAgent
 
 SLOT, HORIZON = 5, 12            # 12 slots of 5 s = 60 s look-ahead
-SAT_FLOW = 0.5                   # vehicles per second per lane while green (1,800/h)
-PED_PERSON = 1.0                 # a waiting pedestrian weighs like a waiting car
 
 
 class PredictiveTrafficLightAgent(TrafficLightAgent):
@@ -37,7 +35,7 @@ class PredictiveTrafficLightAgent(TrafficLightAgent):
 
     def __init__(self, ctx, tls, master):
         super().__init__(ctx, tls, master)
-        self.arrival_model = self._load(self.model_file)
+        self.arrival_model = self.model
         self.edges = sorted({l.in_edge for l in self.m.vehicle_links})
         self.first_seen = {e: {} for e in self.edges}
         self.lost = config.agents()["safety"]["yellow"] + 2

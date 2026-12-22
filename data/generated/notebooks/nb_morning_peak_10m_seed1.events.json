@@ -1,8 +1,0 @@
-{
- "scenario": "nb_morning_peak_10m",
- "seed": 1,
- "start": "2026-10-13 08:00",
- "duration": 600,
- "events": {},
- "vehicles": 725
-}

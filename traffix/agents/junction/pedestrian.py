@@ -4,7 +4,8 @@ Pedestrian agent (one per junction). ASKS for walk signals and clearance holds.
 Rule: request a walk signal once someone has waited longer than max_wait.
 Learned (models/pedestrian.joblib): a classifier predicts, from the current
 queue and signal state, whether this group is heading for a long wait
-(over 60 s), so it can ask earlier.
+(over 60 s), so it can ask earlier. The rule stays as a backstop: whatever the
+model says, nobody waits past max_wait without a request.
 """
 from ..base import Agent
 
@@ -30,17 +31,17 @@ class PedestrianAgent(Agent):
             if count == 0:
                 self.episode.discard(c)
                 continue
-            if self.model is not None:
-                ask = wait >= 10 and self.model.predict_proba([self.features(c, count, wait)])[0][1] > 0.5
-            else:
-                ask = wait > max_wait
+            ask, method = wait > max_wait, "rule"
+            if not ask and self.model is not None and wait >= 10:
+                ask = self.model.predict_proba([self.features(c, count, wait)])[0][1] > 0.5
+                method = "model"
             if ask:
                 self.send("PED_SERVICE", self.tls, now, subject=c, wait=round(wait, 1), people=count)
                 if c not in self.episode:
                     self.episode.add(c)
                     self.log.log(now, self.label, "request", "PED_SERVICE_REQUEST", tls=self.tls,
                                  crossing=c, people_waiting=count, longest_wait_s=wait,
-                                 method="model" if self.model is not None else "rule")
+                                 method=method)
         for c in self.m.crossings:
             if self.sensors.on_crossing.get(c):
                 self.send("CLEARANCE_HOLD", self.tls, now, subject=c,

@@ -1,85 +1,137 @@
 {
  "demand_forecast": {
+  "algorithm": "xgboost",
   "test_year": 2026,
   "mae_level": 0.023,
   "mae_level_naive_same_date": 0.044,
-  "mae_level_ramadan": 0.026,
+  "mae_level_ramadan": 0.027,
   "mae_level_ramadan_naive": 0.103,
   "mae_inbound_share": 0.024
  },
  "incident": {
-  "algorithm": "lightgbm",
-  "rows": 181442,
-  "positives": 1022,
-  "precision": 0.491,
-  "recall": 0.867,
-  "f1": 0.627,
-  "rule_f1": 0.045
- },
- "pedestrian": {
-  "algorithm": "hist_gb",
-  "rows": 20832,
-  "positives": 614,
-  "precision": 0.164,
-  "recall": 0.837,
-  "f1": 0.274,
-  "rule_f1": 0.0
- },
- "ambulance_eta": {
   "algorithm": "xgboost",
-  "rows": 844,
-  "mae": 11.64,
-  "rule_mae": 37.14
- },
- "bus_eta": {
-  "algorithm": "hist_gb",
-  "rows": 71250,
-  "mae": 25.72,
-  "rule_mae": 56.84
- },
- "bus_lateness": {
-  "algorithm": "hist_gb",
-  "rows": 1441,
-  "mae": 57.39,
-  "rule_mae": 94.8
- },
- "edge_travel_time": {
-  "algorithm": "hist_gb",
-  "rows": 78156,
-  "mae": 11.65,
-  "rule_mae": 33.31
- },
- "rain_speed": {
-  "algorithm": "hist_gb",
-  "rows": 1563,
-  "mae": 0.12,
-  "rule_mae": 0.35
- },
- "arrivals": {
-  "algorithm": "hist_gb",
-  "rows": 115934,
-  "mae": 1.48,
-  "rule_mae": 1.86
+  "rows": 236803,
+  "scenarios": 14,
+  "positives": 2358,
+  "validation": "5-fold, whole scenarios held out",
+  "precision": 0.814,
+  "recall": 0.353,
+  "f1": 0.492,
+  "rule_f1": 0.084
  },
  "sensor_health": {
-  "algorithm": "hist_gb",
-  "rows": 60976,
-  "positives": 976,
+  "algorithm": "decision_tree",
+  "rows": 60000,
+  "scenarios": 14,
+  "positives": 4554,
+  "validation": "5-fold, whole scenarios held out",
   "precision": 1.0,
   "recall": 0.984,
   "f1": 0.992,
   "rule_f1": 0.975
+ },
+ "pedestrian": {
+  "algorithm": "xgboost",
+  "rows": 28019,
+  "scenarios": 14,
+  "positives": 708,
+  "validation": "5-fold, whole scenarios held out",
+  "precision": 0.125,
+  "recall": 0.343,
+  "f1": 0.184,
+  "rule_f1": 0.0
+ },
+ "ambulance_eta": {
+  "algorithm": "xgboost",
+  "rows": 2386,
+  "scenarios": 6,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 17.8,
+  "rule_mae": 22.17
+ },
+ "bus_eta": {
+  "algorithm": "xgboost",
+  "rows": 95596,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 30.4,
+  "rule_mae": 48.73
+ },
+ "bus_lateness": {
+  "algorithm": "xgboost",
+  "rows": 2019,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 38.64,
+  "rule_mae": 88.39
+ },
+ "edge_travel_time": {
+  "algorithm": "xgboost",
+  "rows": 108828,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 14.51,
+  "rule_mae": 31.56
+ },
+ "arrivals": {
+  "algorithm": "xgboost",
+  "rows": 158782,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 1.61,
+  "rule_mae": 1.88
+ },
+ "rain_speed": {
+  "algorithm": "linear",
+  "rows": 2145,
+  "scenarios": 14,
+  "validation": "5-fold, whole scenarios held out",
+  "mae": 0.11,
+  "rule_mae": 0.34
  },
  "notification": {
   "rows": 105,
   "training_accuracy": 1.0,
   "note": "labels are our own rules; the model reproduces them"
  },
+ "rl_traffic_light": {
+  "method": "Fitted Q-Iteration, xgboost",
+  "gamma": 0.9,
+  "rounds": [
+   {
+    "round": 1,
+    "behaviour": "max-pressure + exploration",
+    "wait_car_plus_ped_s": 141.13,
+    "transitions": 28265
+   },
+   {
+    "round": 2,
+    "behaviour": "learned policy + exploration",
+    "wait_car_plus_ped_s": 151.58,
+    "transitions": 56621
+   },
+   {
+    "round": 3,
+    "behaviour": "learned policy + exploration",
+    "wait_car_plus_ped_s": 156.09,
+    "transitions": 85026
+   },
+   {
+    "round": "final",
+    "behaviour": "learned policy, no exploration",
+    "wait_car_plus_ped_s": 132.34
+   },
+   {
+    "round": "reference",
+    "behaviour": "max-pressure alone (traffix)",
+    "wait_car_plus_ped_s": 113.34
+   }
+  ]
+ },
  "_versions": {
   "scikit-learn": "1.9.1",
-  "numpy": "2.5.3",
   "xgboost": "3.4.1",
-  "lightgbm": "4.7.0",
+  "numpy": "2.5.3",
   "python": "3.14.7"
  }
 }

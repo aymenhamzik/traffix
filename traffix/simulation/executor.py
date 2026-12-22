@@ -7,6 +7,8 @@ transition, one second at a time:
   GREEN --> CLEARANCE (walk signal off, vehicles keep green, until the
             crossing is empty: the safety mask decides)
         --> YELLOW (3 s for every vehicle movement losing green)
+        --> ALL RED for the movements that change, only while vehicles are
+            still inside the junction (the safety rules decide)
         --> new GREEN
 
 scripts/check_architecture.py fails if any other file writes a light.
@@ -65,8 +67,13 @@ class Executor:
                 if now - s["t0"] < s["yellow"]:
                     self._write(tls, self._yellow(m, s["green"], s["target"]))
                 else:
+                    s.update(phase="clear_junction", t0=now)
+            if s["phase"] == "clear_junction":
+                if self.mask.junction_clear(tls, s["target"], now - s["t0"], now):
                     s.update(phase="green", green=s["target"], since=now)
                     self._write(tls, s["green"])
+                else:
+                    self._write(tls, self._yellow(m, s["green"], s["target"]).replace("y", "r"))
 
     @staticmethod
     def _yellow(m, cur, target):

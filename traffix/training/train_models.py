@@ -3,33 +3,36 @@ Trains every learnable model and reports how it does on held-out data.
 
   demand_forecast   trained on 2025, tested on 2026 (Ramadan moves ~11 days:
                     the test checks the model learned "Ramadan", not "March")
-  incident, pedestrian            classifiers (held-out 25%)
+  incident, pedestrian            classifiers
   ambulance_eta, bus_eta, bus_lateness, edge_travel_time, rain_speed   regressors
   sensor_health     classifier: frozen detector or not (labels from injected faults)
   notification      classifier on rule-made relevance labels
-Each model is compared with the simple rule it replaces.
+Each model is compared with the simple rule it replaces, on scenarios it was not trained on
+(cross-validation over whole scenarios); the saved model is then trained on all the data.
+Algorithms: config/agents.yaml > model_algorithms (XGBoost unless something simpler is as good).
 """
 import json
 import os
+import platform
 import random
 from datetime import datetime, timedelta
 
 import joblib
 import numpy as np
-import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor  # noqa: F401
-from .algorithms import make_model
+import sklearn
+import xgboost
 from sklearn.metrics import f1_score, mean_absolute_error, precision_score, recall_score
-from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 
 from ..agents.network.notification import EVENT_TYPES, PERSONAS, RULES, relevance_features
 from ..core import config
 from ..demand import hijri
 from ..demand.calendar_model import CalendarModel
+from . import dataset
+from .algorithms import fit_model, make_model
+from .dataset import folds
 from .features import calendar_features
 
-DATA = config.path("data", "training")
 MODELS = config.path(config.agents()["models_dir"])
 
 
@@ -55,8 +58,10 @@ def train_forecast():
     rng = random.Random(0)
     Xtr, ytr, str_, _ = forecast_dataset(2025, rng)
     Xte, yte, ste, ram = forecast_dataset(2026, rng)
-    lvl = HistGradientBoostingRegressor(max_iter=300, random_state=0).fit(Xtr, ytr)
-    shr = HistGradientBoostingRegressor(max_iter=200, random_state=0).fit(Xtr, str_)
+    lvl, algo = make_model("demand_forecast", "reg", max_iter=300)
+    lvl = fit_model(lvl, algo, Xtr, ytr, "reg")
+    shr, _ = make_model("demand_forecast", "reg", max_iter=200)
+    shr = fit_model(shr, algo, Xtr, str_, "reg")
     pred = lvl.predict(Xte)
     # naive baseline: average 2025 level for the same month, weekday and hour (memorises the dates)
     key = lambda x: (int(x[2]), int(x[1]), int(x[0] * 2))
@@ -67,7 +72,7 @@ def train_forecast():
     avg = {k: float(np.mean(v)) for k, v in sums.items()}
     naive = np.array([avg.get(key(x), ytr.mean()) for x in Xte])
     _save("demand_forecast", {"level": lvl, "inbound_share": shr})
-    return {"test_year": 2026,
+    return {"algorithm": algo, "test_year": 2026,
             "mae_level": round(mean_absolute_error(yte, pred), 3),
             "mae_level_naive_same_date": round(mean_absolute_error(yte, naive), 3),
             "mae_level_ramadan": round(mean_absolute_error(yte[ram], pred[ram]), 3),
@@ -75,58 +80,41 @@ def train_forecast():
             "mae_inbound_share": round(mean_absolute_error(ste, shr.predict(Xte)), 3)}
 
 
-def _csv(name):
-    """Training table; rows with missing values (e.g. a bus with no earlier bus to compare) are dropped."""
-    p = os.path.join(DATA, f"{name}.csv")
-    return pd.read_csv(p).dropna() if os.path.exists(p) else None
+def evaluate(name, X, y, groups, kind, rule):
+    """Scores on scenarios the model has never seen (see dataset.py), next to the rule it replaces.
+    Each row is predicted once, by a model trained without its scenario."""
+    splits = folds(X, y, groups, kind)
+    if not splits:
+        return {"validation": "none: too few scenarios"}
+    pred, tested = np.zeros(len(y)), np.zeros(len(y), dtype=bool)
+    for tr, te in splits:
+        model, algo = make_model(name, kind)
+        pred[te] = fit_model(model, algo, X[tr], y[tr], kind, name).predict(X[te])
+        tested[te] = True
+    yt, p, r = y[tested], pred[tested], rule(X[tested])
+    out = {"validation": f"{len(splits)}-fold, whole scenarios held out"}
+    if kind == "clf":
+        return {**out, "precision": round(precision_score(yt, p, zero_division=0), 3),
+                "recall": round(recall_score(yt, p), 3), "f1": round(f1_score(yt, p), 3),
+                "rule_f1": round(f1_score(yt, r), 3)}
+    return {**out, "mae": round(mean_absolute_error(yt, p), 2), "rule_mae": round(mean_absolute_error(yt, r), 2)}
 
 
-def train_classifier(name, rule=None):
-    df = _csv(name)
-    if df is None or df["label"].nunique() < 2:
-        return {"skipped": "not enough labelled data"}
-    return train_classifier_df(name, df, rule)
-
-
-def train_classifier_df(name, df, rule=None):
-    X, y = df.drop(columns="label").values, df["label"].values
-    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
-    clf, algo = make_model(name, "clf")
-    clf.fit(Xtr, ytr)
-    p = clf.predict(Xte)
-    out = {"algorithm": algo, "rows": len(df), "positives": int(y.sum()), "precision": round(precision_score(yte, p), 3),
-           "recall": round(recall_score(yte, p), 3), "f1": round(f1_score(yte, p), 3)}
-    if rule is not None:
-        rp = rule(Xte)
-        out["rule_f1"] = round(f1_score(yte, rp), 3)
-    _save(name, clf)
-    return out
-
-
-def train_regressor(name, rule=None, save_as=None):
-    df = _csv(name)
-    if df is None or len(df) < 30:
+def train_table(name, kind, rule, max_rows=None):
+    """Evaluate on unseen scenarios, then train the saved model on ALL the data."""
+    table = dataset.load(name)
+    if table is None or len(table[1]) < 30 or (kind == "clf" and len(set(table[1])) < 2):
         return {"skipped": "not enough data"}
-    X, y = df.iloc[:, :-1].values, df.iloc[:, -1].values
-    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=0)
-    reg, algo = make_model(save_as or name, "reg")
-    reg.fit(Xtr, ytr)
-    out = {"algorithm": algo, "rows": len(df), "mae": round(mean_absolute_error(yte, reg.predict(Xte)), 2)}
-    if rule is not None:
-        out["rule_mae"] = round(mean_absolute_error(yte, rule(Xte)), 2)
-    _save(save_as or name, reg)
-    return out
-
-
-def train_sensor_health():
-    """Classifier on detector timing: is this detector frozen? (labels from injected faults)"""
-    df = _csv("sensor_health")
-    if df is None or df["label"].nunique() < 2:
-        return {"skipped": "no fault examples"}
-    pos, neg = df[df.label == 1], df[df.label == 0]
-    df = pd.concat([pos, neg.sample(min(len(neg), 60000), random_state=0)])
-    out = train_classifier_df("sensor_health", df, rule=lambda X: (X[:, 0] > 10).astype(int))
-    return out
+    X, y, groups = table[0].values, table[1], table[2]
+    if max_rows:
+        X, y, groups = dataset.subsample(X, y, groups, kind, max_rows)
+    scores = evaluate(name, X, y, groups, kind, rule)
+    model, algo = make_model(name, kind)
+    _save(name, fit_model(model, algo, X, y, kind, name))
+    out = {"algorithm": algo, "rows": len(y), "scenarios": len(set(groups))}
+    if kind == "clf":
+        out["positives"] = int(y.sum())
+    return {**out, **scores}
 
 
 def train_notification():
@@ -138,30 +126,34 @@ def train_notification():
             "note": "labels are our own rules; the model reproduces them"}
 
 
+# task -> (kind, the hand-written rule the model replaces). Also used by the benchmarks.
+TASKS = {
+    "incident": ("clf", lambda X: (X[:, 0] >= 1).astype(int)),
+    "sensor_health": ("clf", lambda X: (X[:, 0] > 10).astype(int)),
+    "pedestrian": ("clf", lambda X: (X[:, 1] > 45).astype(int)),
+    "ambulance_eta": ("reg", lambda X: X[:, 0] / np.maximum(X[:, 1], 1.0)),
+    "bus_eta": ("reg", lambda X: X[:, 0] / np.maximum(X[:, 1], 2.0)),
+    "bus_lateness": ("reg", lambda X: X[:, 0]),
+    "edge_travel_time": ("reg", lambda X: X[:, 3] / np.maximum(X[:, 2], 1.0)),
+    "arrivals": ("reg", lambda X: X[:, 4]),                     # same as the last 30 s
+    "rain_speed": ("reg", lambda X: 1 - 0.2 * X[:, 0]),
+}
+
+
 def train_all():
+    path = os.path.join(MODELS, "metrics.json")
     m = {"demand_forecast": train_forecast()}
-    m["incident"] = train_classifier("incident", rule=lambda X: (X[:, 0] >= 1).astype(int))
-    m["pedestrian"] = train_classifier("pedestrian", rule=lambda X: (X[:, 1] > 45).astype(int))
-    eta_rule = lambda X: X[:, 0] / np.maximum(X[:, 1], 1.0)
-    m["ambulance_eta"] = train_regressor("ambulance_eta", rule=eta_rule)
-    m["bus_eta"] = train_regressor("bus_eta", rule=lambda X: X[:, 0] / np.maximum(X[:, 1], 2.0))
-    m["bus_lateness"] = train_regressor("bus_lateness", rule=lambda X: X[:, 0])
-    m["edge_travel_time"] = train_regressor("edge_travel_time",
-                                            rule=lambda X: X[:, 3] / np.maximum(X[:, 2], 1.0))
-    m["rain_speed"] = train_regressor("rain_speed", rule=lambda X: 1 - 0.2 * X[:, 0])
-    m["arrivals"] = train_regressor("arrivals", rule=lambda X: X[:, 4])   # rule: same as last 30 s
-    m["sensor_health"] = train_sensor_health()
+    for name, (kind, rule) in TASKS.items():
+        m[name] = train_table(name, kind, rule, max_rows=60000 if name == "sensor_health" else None)
+        print(f"  {name}: {m[name]}", flush=True)
     m["notification"] = train_notification()
-    import sklearn
-    import platform
-    extra = {}
-    for lib in ("xgboost", "lightgbm"):
-        try:
-            extra[lib] = __import__(lib).__version__
-        except ImportError:
-            pass
-    m["_versions"] = {"scikit-learn": sklearn.__version__, "numpy": np.__version__, **extra,
-                      "python": platform.python_version()}
-    with open(os.path.join(MODELS, "metrics.json"), "w") as f:
+    if os.path.exists(path):                                    # keep what training/rl.py reported
+        with open(path) as f:
+            old = json.load(f)
+        if "rl_traffic_light" in old:
+            m["rl_traffic_light"] = old["rl_traffic_light"]
+    m["_versions"] = {"scikit-learn": sklearn.__version__, "xgboost": xgboost.__version__,
+                      "numpy": np.__version__, "python": platform.python_version()}
+    with open(path, "w") as f:
         json.dump(m, f, indent=1)
     return m

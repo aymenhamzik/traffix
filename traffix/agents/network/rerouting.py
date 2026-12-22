@@ -43,13 +43,15 @@ class ReroutingAgent(Agent):
         tt = self.sensors.edge_travel_times()
         if self.model is not None:
             rain = self.sensors.weather.get("rain", 0.0)
-            for edge in tt:
-                lanes = [l for l in self.sensors.lanes if l.rsplit("_", 1)[0] == edge]
-                if lanes:
-                    rs = [self.sensors.lane(l) for l in lanes]
-                    f = [sum(r.occupancy for r in rs) / len(rs), sum(r.halting for r in rs),
-                         min(r.speed for r in rs), self.sensors.edge_length[edge], rain]
-                    tt[edge] = max(1.0, float(self.model.predict([f])[0]))
+            by_edge = {}
+            for l in self.sensors.lanes:
+                by_edge.setdefault(l.rsplit("_", 1)[0], []).append(self.sensors.lane(l))
+            edges = [e for e in tt if e in by_edge]
+            if edges:                                   # one batched prediction for all roads
+                X = [[sum(r.occupancy for r in rs) / len(rs), sum(r.halting for r in rs),
+                      min(r.speed for r in rs), self.sensors.edge_length[e], rain]
+                     for e in edges for rs in (by_edge[e],)]
+                tt.update({e: max(1.0, float(p)) for e, p in zip(edges, self.model.predict(X))})
         for p in self.bus.published("FLOOD"):
             tt[p.subject] = 1e6
         return tt

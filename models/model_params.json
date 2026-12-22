@@ -1,0 +1,93 @@
+{
+ "ambulance_eta": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 0.6,
+   "learning_rate": 0.09960230044494425,
+   "max_depth": 2,
+   "min_child_weight": 50,
+   "n_estimators": 200,
+   "reg_lambda": 5,
+   "subsample": 1.0
+  },
+  "gain %": -17.0
+ },
+ "arrivals": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 1.0,
+   "learning_rate": 0.06878669038001532,
+   "max_depth": 4,
+   "min_child_weight": 1,
+   "n_estimators": 100,
+   "reg_lambda": 1,
+   "subsample": 0.8
+  },
+  "gain %": 7.9
+ },
+ "bus_eta": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 1.0,
+   "learning_rate": 0.06878669038001532,
+   "max_depth": 4,
+   "min_child_weight": 1,
+   "n_estimators": 100,
+   "reg_lambda": 1,
+   "subsample": 0.8
+  },
+  "gain %": 1.8
+ },
+ "bus_lateness": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 1.0,
+   "learning_rate": 0.06878669038001532,
+   "max_depth": 4,
+   "min_child_weight": 1,
+   "n_estimators": 100,
+   "reg_lambda": 1,
+   "subsample": 0.8
+  },
+  "gain %": 8.5
+ },
+ "edge_travel_time": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 1.0,
+   "learning_rate": 0.10520795275381935,
+   "max_depth": 3,
+   "min_child_weight": 5,
+   "n_estimators": 200,
+   "reg_lambda": 5,
+   "subsample": 1.0
+  },
+  "gain %": 6.8
+ },
+ "incident": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 1.0,
+   "learning_rate": 0.10520795275381935,
+   "max_depth": 3,
+   "min_child_weight": 5,
+   "n_estimators": 200,
+   "reg_lambda": 5,
+   "subsample": 1.0
+  },
+  "gain %": 2.8
+ },
+ "pedestrian": {
+  "algorithm": "xgboost",
+  "params": {
+   "colsample_bytree": 0.8,
+   "learning_rate": 0.047215891250068524,
+   "max_depth": 3,
+   "min_child_weight": 50,
+   "n_estimators": 100,
+   "reg_lambda": 5,
+   "subsample": 1.0
+  },
+  "gain %": 17.8
+ }
+}

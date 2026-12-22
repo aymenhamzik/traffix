@@ -1,8 +1,0 @@
-{
- "scenario": "tr_evening",
- "seed": 2,
- "start": "2025-11-18 17:00",
- "duration": 1800,
- "events": {},
- "vehicles": 1858
-}

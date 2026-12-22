@@ -15,6 +15,7 @@ from functools import lru_cache
 from datetime import datetime, timedelta
 
 import joblib
+import numpy as np
 
 from ..core import config
 from ..core.messages import Message
@@ -28,11 +29,56 @@ def models_usable():
     if not os.path.exists(meta):
         return False, "no trained models yet: run  python scripts/train.py --skip-tune"
     import sklearn
-    saved = json.load(open(meta)).get("_versions", {}).get("scikit-learn")
+    with open(meta) as f:
+        versions = json.load(f).get("_versions", {})
+    retrain = "run  python scripts/train.py --skip-tune  (agents use rule-based fallbacks until then)"
+    saved = versions.get("scikit-learn")
     if saved != sklearn.__version__:
-        return False, (f"models were trained with scikit-learn {saved}, you have {sklearn.__version__}: "
-                       f"run  python scripts/train.py --skip-tune  (agents use rule-based fallbacks until then)")
+        return False, f"models were trained with scikit-learn {saved}, you have {sklearn.__version__}: {retrain}"
+    try:
+        import xgboost
+    except ImportError:
+        return False, "xgboost is not installed: run  python -m pip install -r requirements.txt"
+    saved = versions.get("xgboost", "")
+    if saved.split(".")[0] != xgboost.__version__.split(".")[0]:      # saved files are only safe within a major version
+        return False, f"models were trained with xgboost {saved or '?'}, you have {xgboost.__version__}: {retrain}"
     return True, ""
+
+
+class FastXGB:
+    """Read-only XGBoost predictor for the agents. Same answers as the scikit-learn wrapper, but
+    single-threaded and without its per-call overhead: agents predict a few rows, many times."""
+
+    def __init__(self, model):
+        self.n_features_in_ = model.n_features_in_
+        self._classifier = hasattr(model, "predict_proba")
+        self._booster = model.get_booster()
+        self._booster.set_param({"nthread": 1, "device": "cpu"})
+
+    def _raw(self, X):
+        return self._booster.inplace_predict(np.asarray(X, dtype=np.float32))
+
+    def predict(self, X):
+        p = self._raw(X)
+        return (p > 0.5).astype(int) if self._classifier else p
+
+    def predict_proba(self, X):
+        p = self._raw(X)
+        return np.column_stack([1 - p, p])
+
+
+def _fast(model):
+    if isinstance(model, dict):                        # the forecast file holds two models
+        return {k: _fast(m) for k, m in model.items()}
+    return FastXGB(model) if type(model).__name__ in ("XGBClassifier", "XGBRegressor") else model
+
+
+@lru_cache(maxsize=32)
+def _load_file(path, mtime_ns):
+    """One copy of each model for all seven junctions; reloaded when the file changes (retraining)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return _fast(joblib.load(path))
 
 
 _warned = set()
@@ -82,9 +128,7 @@ class Agent:
             _warn_once(msg)
             return None
         try:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                return joblib.load(p)
+            return _load_file(p, os.stat(p).st_mtime_ns)
         except Exception as e:      # never let one bad file stop the simulation
             _warn_once(f"could not load {filename} ({e.__class__.__name__}); {self.name} uses its rule. "
                        f"Run  python scripts/train.py --skip-tune")

@@ -165,6 +165,10 @@ T = {
         "en": "{J} reached its 30-second limit for waiting on a crossing; someone may still have been crossing.",
         "fr": "{J} a atteint sa limite de 30 s d'attente sur un passage ; quelqu'un traversait peut-être encore.",
         "ar": "بلغ {J} حدّ الانتظار البالغ 30 ثانية على ممر العبور؛ ربما كان أحدهم لا يزال يعبر."},
+    "JUNCTION_HOLD_CAP_REACHED": {
+        "en": "{J} waited for vehicles stuck inside the junction to leave, then went ahead at its time limit.",
+        "fr": "{J} a attendu que les véhicules bloqués dans le carrefour en sortent, puis a repris à sa limite de temps.",
+        "ar": "انتظر {J} خروج المركبات العالقة داخل التقاطع، ثم واصل عند بلوغ الحد الزمني."},
     "DATA_STALE": {
         "en": "A detector on {lane} stopped sending data (last update {age} ago); it is marked unreliable.",
         "fr": "Un détecteur sur {lane} n'envoie plus de données (dernière mise à jour il y a {age}) ; il est marqué non fiable.",

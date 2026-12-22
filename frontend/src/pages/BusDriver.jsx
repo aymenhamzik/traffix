@@ -22,7 +22,7 @@ export default function BusDriver({ live }) {
         </select>
         {b && <>
           <span>line {b.line}</span><span>next {b.next_junction} in {b.distance_m} m</span>
-          <span>gap to bus ahead {Math.round(b.gap_s)}s</span>
+          <span>gap to bus ahead {b.gap_s == null ? "—" : `${Math.round(b.gap_s)}s`}</span>
           {b.late ? <span className="pill warn">late: priority requested</span> : <span className="pill ok">on time: no priority</span>}
         </>}
       </div>
