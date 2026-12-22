@@ -50,7 +50,7 @@ We ran 7 controllers on 12 scenarios with 3 random seeds each. The models were t
 **What doesn't.**
 
 - Coordinating the junctions brings no clear gain. Without the supermaster, cars wait about the same and pedestrians wait slightly less.
-- The trained models hardly change waiting times compared with simple rules. They do stop false incident alarms, but they spot real incidents more slowly and missed 2 out of 6.
+
 - The slowest car trips are still a little longer than with actuated signals.
 
 
